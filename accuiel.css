@@ -263,3 +263,14 @@ font-size: 16px;
   height: 500px;
   width: 100%;
 }
+.bouton-carte {
+    margin-top: 6px;
+    padding: 10px 16px;
+    border: 1px solid var(--vert);
+    border-radius: 10px;
+    background: white;
+    color: var(--vert);
+    font-weight: bold;
+    cursor: pointer;
+}
+.bouton-carte:hover { background: var(--vert-pale); }
