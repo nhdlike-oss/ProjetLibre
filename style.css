@@ -170,3 +170,6 @@ input[type="checkbox"] { width: 18px;
 #message.erreur {
     color: var(--orange);
 }
+[hidden] {
+    display: none !important;
+}
