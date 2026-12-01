@@ -1,0 +1,18 @@
+const formNouveauMdp = document.getElementById("formNouveauMdp");
+const nouveauMdp = document.getElementById("nouveauMdp");
+const confirmMdp = document.getElementById("confirmMdp");
+const message = document.getElementById("message");
+
+formNouveauMdp.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    if (nouveauMdp.value !== confirmMdp.value) {
+        message.textContent = "Les mots de passe ne correspondent pas.";
+        message.className="erreur";
+        message.hidden = false;
+        return;
+    }
+
+    message.textContent = "Mot de passe modifié avec succès !";
+    message.hidden = false;
+});

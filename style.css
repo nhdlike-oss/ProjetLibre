@@ -153,6 +153,20 @@ form button:hover { background: #88b39f; }
     gap: 8px;
     font-size: 14px;
 }
-.souvenir { display: flex; align-items: center; gap: 8px; font-weight: normal; }
-input[type="checkbox"] { width: 18px; height: 18px; padding: 0; accent-color: var(--vert); }
-.retour { margin-top: 8px; font-size: 14px; color: var(--vert); }
+.souvenir { display: flex;
+     align-items: center;
+      gap: 8px; 
+      font-weight: normal;
+     }
+input[type="checkbox"] { width: 18px;
+     height: 18px; 
+     padding: 0; 
+     accent-color: var(--vert); 
+    }
+.retour { margin-top: 8px; 
+    font-size: 14px; 
+    color: var(--vert); 
+}
+#message.erreur {
+    color: var(--orange);
+}
