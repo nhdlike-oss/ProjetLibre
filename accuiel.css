@@ -274,3 +274,66 @@ font-size: 16px;
     cursor: pointer;
 }
 .bouton-carte:hover { background: var(--vert-pale); }
+
+/* ===== Pop-up mot de passe oublié ===== */
+.popup {
+    border: none;
+    border-radius: 12px;
+    padding: 2rem;
+    width: 90%;
+    max-width: 400px;
+    background: var(--creme);
+    color: var(--texte);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.popup::backdrop {
+    background: rgba(20, 35, 27, 0.6);
+}
+
+.popup form {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.popup h2 {
+    color: var(--vert-fonce);
+    margin: 0;
+}
+
+.popup input[type="email"] {
+    padding: 0.6rem;
+    border: 1px solid var(--bordure);
+    border-radius: 6px;
+}
+
+.popup button[type="submit"] {
+    padding: 0.7rem;
+    background: var(--vert);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.popup button[type="submit"]:hover {
+    background: var(--vert-fonce);
+}
+
+.popup .fermer {
+    position: absolute;
+    top: -1rem;
+    right: -0.5rem;
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: var(--gris);
+}
+
+.popup #messageOublie {
+    color: var(--vert);
+    font-size: 0.9rem;
+}

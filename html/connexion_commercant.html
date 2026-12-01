@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="../style.css">
     </head>
 <body>
-    
+  
      <main class="auth" id="auth">
         <form  class="connexion" id="formConnexion">
             <h2>Connexion</h2>
@@ -22,7 +22,7 @@
                 <label class="souvenir" for="souvenir">
                     <input id="souvenir" name="souvenir" type="checkbox"> Se souvenir de moi
                 </label>
-                <a href="modifier_changer_mdp.html">Mot de passe oublié ?</a>
+               <a href="#" id="lienOublie">Mot de passe oublié ?</a>
             </div>
 
          <button type="submit">Se connecter</button>
@@ -56,10 +56,30 @@
             <input id="role" name="role" type="hidden" value="commercant">
 
             <button type="submit">S'inscrire</button>
+
+
         </form>
+
+ <dialog id="popupOublie" class="popup">
+    <form id="formOublie">
+        <button type="button" class="fermer" id="fermerPopup">&times;</button>
+
+        <h2>Mot de passe oublié ?</h2>
+        <p>Entre ton courriel et nous t'enverrons un lien pour réinitialiser ton mot de passe.</p>
+
+        <label for="emailOublie">Courriel</label>
+        <input id="emailOublie" name="email" type="email" placeholder="exemple@courriel.com" required>
+
+        <button type="submit">Envoyer le lien</button>
+
+        <p id="messageOublie" hidden>
+             Si ce courriel existe, un lien vient de t'être envoyé.
+        </p>
+    </form>
+</dialog>
 
     </main>
 
-
+<script src="../script.js/modifier_changer_mdp.js"></script>
 </body>
 </html>
