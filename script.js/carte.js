@@ -1,4 +1,4 @@
-async function chargerCommerces() {
+async function chargerCommercesCarte() {
     const resultat = await client.from('commerces').select('*, paniers(*)');
 
     if (resultat.error) {
@@ -60,7 +60,7 @@ function afficherCommerces(commerces) {
     listeCommerces.innerHTML = "";
 
     for (const commerce of commerces) {
-        // Marqueur rond vert sur la carte
+        // Marqueur rond  sur la carte
         if (map && commerce.latitude && commerce.longitude) {
             L.circleMarker([commerce.latitude, commerce.longitude], {
                 color: "#1E6B45",
