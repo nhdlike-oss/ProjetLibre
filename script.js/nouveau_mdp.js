@@ -2,8 +2,7 @@ const formNouveauMdp = document.getElementById("formNouveauMdp");
 const nouveauMdp = document.getElementById("nouveauMdp");
 const confirmMdp = document.getElementById("confirmMdp");
 const message = document.getElementById("message");
-
-formNouveauMdp.addEventListener("submit", function (e) {
+formNouveauMdp.addEventListener("submit", async function (e) {
     e.preventDefault();
 
     if (nouveauMdp.value !== confirmMdp.value) {
@@ -12,6 +11,8 @@ formNouveauMdp.addEventListener("submit", function (e) {
         message.hidden = false;
         return;
     }
+
+    await client.auth.updateUser({ password: nouveauMdp.value });
 
     message.textContent = "Mot de passe modifié avec succès !";
     message.hidden = false;

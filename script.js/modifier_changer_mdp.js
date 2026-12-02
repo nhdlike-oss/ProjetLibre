@@ -16,8 +16,15 @@ fermerPopup.addEventListener("click", function () {
     popup.close();
 });
 
-// Quand on envoie le formulaire : afficher le message
-formOublie.addEventListener("submit", function (e) {
+// Quand on envoie le formulaire : envoyer le lien et afficher le message
+formOublie.addEventListener("submit", async function (e) {
     e.preventDefault();
+
+    const courriel = formOublie.querySelector('input[type="email"]').value;
+
+    await client.auth.resetPasswordForEmail(courriel, {
+        redirectTo: "https://nhdlike-oss.github.io/ProjetLibre/html/modifier_changer_mdp.html"
+    });
+
     messageOublie.hidden = false;
 });
