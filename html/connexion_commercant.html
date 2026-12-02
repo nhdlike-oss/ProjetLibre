@@ -57,12 +57,10 @@
 
             <label for="mdpInscription">Mot de passe</label>
             <input id="mdpInscription" name="motdepasse" type="password" placeholder="mot de passe" minlength="6" required>
-
-            <input id="role" name="role" type="hidden" value="commercant">
-
+               <small>Au moins 8 caractères avec une majuscule, un chiffre et un symbole (ex:Test123@).</small>
             <button type="submit">S'inscrire</button>
 
-
+ <p id="messageInscription" role="status"></p>
         </form>
 
  <dialog id="popupOublie" class="popup">
@@ -86,6 +84,8 @@
     </main>
 
 <script src="../script.js/modifier_changer_mdp.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../script.js/supabaseClient.js"></script>
 <script src="../script.js/inscription.js"></script>
 </body>
 </html>
