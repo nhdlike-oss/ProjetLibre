@@ -33,7 +33,30 @@ formInscription.addEventListener("submit", async function (e) {
     if (resultat.error) {
         messageInscription.textContent = "Erreur : " + resultat.error.message;
     } else {
-        messageInscription.textContent = "Compte créé avec !.";
+        messageInscription.textContent = "Compte créé avec succes !.";
         formInscription.reset();
+    }
+});
+const formConnexion = document.getElementById("formConnexion");
+const messageConnexion = document.getElementById("messageConnexion");
+
+
+const pageCommercant = "espace_commercant.html";
+
+formConnexion.addEventListener("submit", async function (e) {
+    e.preventDefault();
+
+    const courriel = document.getElementById("emailConnexion").value;
+    const motDePasse = document.getElementById("mdpConnexion").value;
+
+    const resultat = await client.auth.signInWithPassword({
+        email: courriel,
+        password: motDePasse
+    });
+
+    if (resultat.error) {
+        messageConnexion.textContent = "Courriel ou mot de passe incorrect.";
+    } else {
+        window.location.href = pageCommercant;
     }
 });
