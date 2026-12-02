@@ -9,8 +9,9 @@ const boutonsFiltre  = document.querySelectorAll("#filtres button");
 const liste          = document.getElementById("liste-paniers");
 const messageVide    = document.getElementById("aucun-panier");
 
-// -- Chargement --
-
+// Récupère les paniers une seule fois au chargement de la page.
+// En cas d'erreur (réseau, règle RLS…), on l'affiche dans la console
+// et on prévient le visiteur au lieu de laisser une page vide.
 async function chargerPaniers() {
   const { data, error } = await Donnees.lirePaniers();
   if (error) {
@@ -37,3 +38,82 @@ function paniersFiltres() {
     return bonType && bonTexte;
   });
 }
+
+
+// -- Affichage --
+// Formate un montant en dollars canadiens, à la québécoise (ex. : « 5,00 $ »).
+function formaterPrix(montant) {
+  return Number(montant).toLocaleString("fr-CA", { style: "currency", currency: "CAD" });
+}
+
+// Cœur plein (♥) ou vide (♡) selon si le panier est dans les favoris.
+function mettreAJourCoeur(bouton, id) {
+  const favori = Local.estFavori(id);
+  bouton.textContent = favori ? "♥" : "♡";
+  bouton.classList.toggle("actif", favori);
+  bouton.setAttribute("aria-label", favori ? "Retirer des favoris" : "Ajouter aux favoris");
+}
+
+// On construit la carte avec createElement + textContent (et pas innerHTML) :
+// le texte venant de la base ne peut pas injecter de HTML ou de script (protection XSS).
+function creerCarte(p) {
+  const carte = document.createElement("article");
+  carte.className = "carte-panier";
+
+  if (p.photo) {
+    const img = document.createElement("img");
+    img.src = p.photo;
+    img.alt = p.nom;
+    carte.append(img);
+  }
+
+  const titre = document.createElement("h3");
+  titre.textContent = p.nom;
+
+  //le nom du commerce renvoie vers sa localisation sur la carte.
+  const commerce = document.createElement("a");
+  commerce.href = "../index.html?commerce=" + p.commerces.id;
+  commerce.textContent = p.commerces.nom;
+
+  // Nouveau prix, suivi de l'ancien prix barré (<s>) s'il existe.
+  const prix = document.createElement("p");
+  prix.className = "prix";
+  prix.textContent = formaterPrix(p.prix);
+  if (p.ancien_prix) {
+    const ancien = document.createElement("s");
+    ancien.textContent = formaterPrix(p.ancien_prix);
+    prix.append(" ", ancien);
+  }
+
+  const quantite = document.createElement("p");
+  quantite.textContent = "Quantité : " + p.quantite;
+
+  const heure = document.createElement("p");
+  heure.textContent = "Ramassage : " + p.heure_ramassage.slice(0, 5); // "17:00:00" → "17:00"
+
+  carte.append(titre, commerce, prix, quantite, heure);
+  return carte;
+}
+
+function afficherPaniers() {
+  const resultats = paniersFiltres();
+  liste.replaceChildren(...resultats.map(creerCarte));
+
+  messageVide.textContent = "Aucun panier ne correspond à votre recherche.";
+  messageVide.hidden = resultats.length > 0;
+}
+
+// -- Événements --
+// La liste se met à jour à chaque lettre tapée dans la recherche
+champRecherche.addEventListener("input", afficherPaniers);
+
+boutonsFiltre.forEach((bouton) => {
+  bouton.addEventListener("click", () => {
+    typeChoisi = bouton.dataset.type;
+    boutonsFiltre.forEach((b) => b.classList.remove("actif"));
+    bouton.classList.add("actif");
+    afficherPaniers();
+  });
+});
+
+chargerPaniers();
