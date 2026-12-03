@@ -11,7 +11,7 @@ lienOublie.addEventListener("click", function (e) {
     popup.showModal();
 });
 
-// Fermer avec le bouton ×
+// Fermer avec le bouton croix 
 fermerPopup.addEventListener("click", function () {
     popup.close();
 });

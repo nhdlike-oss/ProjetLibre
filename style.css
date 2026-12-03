@@ -1,31 +1,38 @@
-:root
- {--creme: #FFF6E9;
-    --vert: #2F6B4F;
-    --vert-fonce: #24543E;
-    --vert-clair: #9CCBAE;
+:root {
+    --blanc: #fbfaf6;
+    --vert: #2F7D32;
+    --vert-fonce: #0E3B20;
+    --vert-pale: #E3F0C8;
+    --vert-clair: #8CC63F;
     --orange: #C2410C;
     --orange-fonce: #9A3309;
-    --texte: #1F2D24;
-    }
+    --jaune: #F5C518;
+    --texte: #12261A;
+    --gris: #4A5A4F;
+    --bordure: #D3DEC4;
+    --champ: #7A9A80;
+}
+
 body {
     margin: 0;
     min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: var(--creme);
+    background-color: var(--blanc);
     font-family: Arial, sans-serif;
     color: var(--texte);
 }
+
 .auth {
     position: relative;
     width: 960px;
     max-width: 95vw;
     height: 620px;
-    background:var(--creme);
+    background: var(--blanc);
     border-radius: 24px;
     overflow: hidden;
-    box-shadow: 0 14px 40px rgba(31, 45, 36, 0.18);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
 }
 
 .connexion,
@@ -48,9 +55,10 @@ body {
 .auth.mode-inscription .connexion {
     visibility: hidden;
 }
+
 form h2 {
     margin: 0 0 12px;
-    color: var(--vert-clair);
+    color: var(--vert);
 }
 
 label {
@@ -62,7 +70,7 @@ input,
 select {
     height: 44px;
     padding: 0 12px;
-    border: 1px solid #8FA597;
+    border: 1px solid var(--champ);
     border-radius: 10px;
     background: white;
     color: var(--texte);
@@ -85,7 +93,7 @@ form button {
     font-size: 16px;
     cursor: pointer;
 }
-form button:hover { background: #88b39f; }
+form button:hover { background: var(--vert-fonce); }
 
 .bienvenue {
     position: absolute;
@@ -96,6 +104,7 @@ form button:hover { background: #88b39f; }
     box-sizing: border-box;
     padding: 48px;
     background: var(--vert);
+    color: white;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -121,7 +130,7 @@ form button:hover { background: #88b39f; }
     font-size: 16px;
     cursor: pointer;
 }
-.bienvenue button:hover { background: var(--orange-fonce) }
+.bienvenue button:hover { background: var(--orange-fonce); }
 
 .erreur { color: var(--orange); font-size: 14px; }
 
@@ -145,6 +154,7 @@ form button:hover { background: #88b39f; }
         display: none;
     }
 }
+
 .options {
     display: flex;
     flex-wrap: wrap;
@@ -153,19 +163,22 @@ form button:hover { background: #88b39f; }
     gap: 8px;
     font-size: 14px;
 }
-.souvenir { display: flex;
-     align-items: center;
-      gap: 8px; 
-      font-weight: normal;
-     }
-input[type="checkbox"] { width: 18px;
-     height: 18px; 
-     padding: 0; 
-     accent-color: var(--vert); 
-    }
-.retour { margin-top: 8px; 
-    font-size: 14px; 
-    color: var(--vert); 
+.souvenir {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: normal;
+}
+input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    accent-color: var(--vert);
+}
+.retour {
+    margin-top: 8px;
+    font-size: 14px;
+    color: var(--vert);
 }
 #message.erreur {
     color: var(--orange);
