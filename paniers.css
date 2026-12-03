@@ -27,7 +27,8 @@
 }
 .aucun-resultat { color: var(--gris); }
 .intro { margin: 0 0 24px; color: var(--gris); }
-#favoris h1 { margin: 32px 0 8px; color: var(--vert); font-size: 32px; }
+#favoris h1,
+#paniers h1 { margin: 32px 0 8px; color: var(--vert); font-size: 32px; }
 
 /* Carte d'un panier : créée par paniers.js */
 .carte-panier {
