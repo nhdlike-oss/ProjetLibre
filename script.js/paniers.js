@@ -60,6 +60,18 @@ function creerCarte(p) {
   const carte = document.createElement("article");
   carte.className = "carte-panier";
 
+
+    // Bouton cœur : ajoute ou retire le panier des favoris au clic.
+  const coeur = document.createElement("button");
+  coeur.type = "button";
+  coeur.className = "coeur";
+  mettreAJourCoeur(coeur, p.id);
+  coeur.addEventListener("click", () => {
+    Local.basculerFavori(p.id);
+    mettreAJourCoeur(coeur, p.id);
+  });
+  carte.append(coeur);
+  
   if (p.photo) {
     const img = document.createElement("img");
     img.src = p.photo;
