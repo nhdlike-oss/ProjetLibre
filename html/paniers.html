@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZeroPerdu – Paniers disponibles</title>
+    <link rel="stylesheet" href="../accuiel.css">
+    <link rel="stylesheet" href="../paniers.css">
+</head>
+<body>
+
+    <header class="entete">
+        <a class="logo" href="../index.html">Saguenay–Lac-Saint-Jean</a>
+
+        <!-- id="recherche" : lu par paniers.js -->
+        <div class="barre-recherche" role="search">
+            <label for="recherche" class="cache">Rechercher un panier ou un commerce</label>
+            <input id="recherche" type="search" placeholder="Rechercher">
+        </div>
+
+        <nav>
+            <a href="paniers.html" aria-current="page">Paniers</a>
+            <a href="../index.html#section-carte">Carte</a>
+            <a href="../index.html#fonctionnement">Aide</a>
+            <a href="favoris.html">Favoris</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section id="paniers">
+            <h1>Paniers disponibles</h1>
+            <p class="intro">Aucun compte nécessaire : choisissez un panier, puis passez le récupérer au commerce à l'heure indiquée.</p>
+
+            <!-- id="filtres" et data-type : lus par paniers.js (data-type="" = tous les types) -->
+            <div id="filtres" class="filtres" role="group" aria-label="Filtrer par type de commerce">
+                <button type="button" class="actif" data-type="">Tous</button>
+                <button type="button" data-type="boulangerie">Boulangerie</button>
+                <button type="button" data-type="restaurant">Restaurant</button>
+                <button type="button" data-type="epicerie">Épicerie</button>
+            </div>
+
+            <!-- Les cartes (nom, prix, ancien prix, quantité, heure) sont créées par paniers.js -->
+            <div id="liste-paniers" class="grille"></div>
+            <p id="aucun-panier" class="aucun-resultat" hidden>Aucun panier ne correspond à votre recherche.</p>
+        </section>
+
+        <section class="commerce">
+            <h2>Vous êtes un commerce ?</h2>
+            <p>Connectez-vous ou créez un compte pour publier vos paniers et réduire vos pertes.</p>
+            <a class="bouton-principal" href="connexion_commercant.html">Espace commerçant</a>
+        </section>
+
+    </main>
+
+    <footer class="pied">
+        <nav>
+            <a href="#">Services</a>
+            <a href="#">Confidentialité</a>
+            <a href="#">Conditions d'utilisation</a>
+            <a href="#">Aide</a>
+        </nav>
+        <p>© 2026 NomSite. Tous droits réservés.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../script.js/supabaseClient.js"></script>
+    <script src="../script.js/data.js"></script>
+    <script src="../script.js/local.js"></script>
+    <script src="../script.js/paniers.js"></script>
+</body>
+</html>
