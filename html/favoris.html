@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZeroPerdu – Mes favoris</title>
+    <link rel="stylesheet" href="../accuiel.css">
+    <link rel="stylesheet" href="../paniers.css">
+</head>
+<body>
+
+    <header class="entete">
+        <a class="logo" href="../index.html">Saguenay–Lac-Saint-Jean</a>
+
+        <nav>
+            <a href="../index.html#paniers">Paniers</a>
+            <a href="../index.html#section-carte">Carte</a>
+            <a href="../index.html#fonctionnement">Aide</a>
+            <a href="favoris.html" aria-current="page">Favoris</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section id="favoris">
+            <h1>Mes favoris</h1>
+            <p class="intro">Les paniers que vous aimez sont gardés sur cet appareil. Aucun compte n'est nécessaire.</p>
+
+            <!-- Les cartes sont créées par le JavaScript dans #liste-favoris -->
+            <div id="liste-favoris" class="grille"></div>
+            <p id="aucun-favori" class="aucun-resultat" hidden>Vous n'avez pas encore de panier favori.</p>
+
+            <p><a class="bouton-principal" href="../index.html#paniers">Voir les paniers</a></p>
+        </section>
+
+    </main>
+
+    <footer class="pied">
+        <nav>
+            <a href="#">Services</a>
+            <a href="#">Confidentialité</a>
+            <a href="#">Conditions d'utilisation</a>
+            <a href="#">Aide</a>
+        </nav>
+        <p>© 2026 NomSite. Tous droits réservés.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../script.js/supabaseClient.js"></script>
+    <script src="../script.js/data.js"></script>
+    <script src="../script.js/local.js"></script>
+    <script src="../script.js/favoris.js"></script>
+</body>
+</html>
