@@ -1,0 +1,74 @@
+/* Filtres par type de commerce */
+.filtres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+.filtres button {
+    padding: 10px 22px;
+    border: 1px solid var(--bordure);
+    border-radius: 999px;
+    background: white;
+    color: var(--texte);
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.filtres button:hover { border-color: var(--vert); background: var(--vert-pale); }
+.filtres button.actif { border-color: var(--vert); background: var(--vert); color: white; }
+.filtres button:focus-visible { outline: 3px solid var(--vert-clair); outline-offset: 2px; }
+
+/* Liste des paniers (utilisée aussi par la page Favoris) */
+.grille {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
+    gap: 24px;
+}
+.aucun-resultat { color: var(--gris); }
+.intro { margin: 0 0 24px; color: var(--gris); }
+#favoris h1 { margin: 32px 0 8px; color: var(--vert); font-size: 32px; }
+
+/* Carte d'un panier : créée par paniers.js */
+.carte-panier {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px;
+    background: white;
+    border: 1px solid var(--bordure);
+    border-radius: 14px;
+}
+.carte-panier img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 10px;
+}
+.carte-panier h3 { margin: 0; padding-right: 44px; font-size: 18px; }
+.carte-panier p { margin: 0; font-size: 14px; color: var(--gris); }
+.carte-panier a { align-self: flex-start; font-weight: bold; }
+.carte-panier .prix { font-size: 24px; font-weight: bold; color: var(--orange); }
+.carte-panier .prix s { margin-left: 8px; font-size: 14px; font-weight: normal; color: var(--gris); }
+
+/* Bouton cœur (favori) en haut à droite de la carte */
+.coeur {
+    position: absolute;
+    top: 26px;
+    right: 26px;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    color: var(--orange);
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+}
+.coeur:hover { background: var(--vert-pale); }
+.coeur.actif { background: var(--orange); color: white; }
+.coeur:focus-visible { outline: 3px solid var(--vert-clair); outline-offset: 2px; }
