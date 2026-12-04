@@ -50,7 +50,13 @@ function creerPopup(commerce) {
     for (const panier of commerce.paniers) {
         const ligne = document.createElement("p");
         const prix = Number(panier.prix).toFixed(2).replace(".", ",");
-        ligne.textContent = panier.nom + " : " + prix + " $";
+        ligne.textContent = panier.nom + " : " + prix + " $ ";
+
+        const lien = document.createElement("a");
+        lien.href = "html/paniers.html";
+        lien.textContent = "Voir le panier";
+        ligne.appendChild(lien);
+
         popup.appendChild(ligne);
     }
     return popup;
@@ -60,24 +66,41 @@ function afficherCommerces(commerces) {
     listeCommerces.innerHTML = "";
 
     for (const commerce of commerces) {
-        // Marqueur rond  sur la carte
+        let marqueur = null;
+
         if (map && commerce.latitude && commerce.longitude) {
-            L.circleMarker([commerce.latitude, commerce.longitude], {
-                color: "#1E6B45",
-                fillOpacity: 0.8,
-                radius: 10
-            }).addTo(map).bindPopup(creerPopup(commerce));
+           marqueur = L.marker([commerce.latitude, commerce.longitude])
+    .addTo(map)
+    .bindPopup(creerPopup(commerce));
         }
 
-        // Ligne dans la liste
         const ligne = document.createElement("li");
-        ligne.textContent = commerce.nom + " – " + commerce.adresse + ", " + commerce.ville;
+
+        const nom = document.createElement("strong");
+        nom.textContent = commerce.nom;
+        ligne.appendChild(nom);
+
+        const nb = commerce.paniers.length;
+        const detail = document.createElement("span");
+        detail.textContent = " – " + commerce.adresse + ", " + commerce.ville +
+            " (" + nb + (nb > 1 ? " paniers" : " panier") + ")";
+        ligne.appendChild(detail);
+
+        if (marqueur) {
+            ligne.classList.add("cliquable");
+            ligne.addEventListener("click", function () {
+                map.setView([commerce.latitude, commerce.longitude], 14);
+                marqueur.openPopup();
+                zoneCarte.scrollIntoView({ behavior: "smooth", block: "center" });
+            });
+        }
+
         listeCommerces.appendChild(ligne);
     }
 }
 
 async function demarrer() {
-    const commerces = await chargerCommerces();
+    const commerces = await chargerCommercesCarte();
 
     if (commerces.length === 0) {
         const vide = document.createElement("li");

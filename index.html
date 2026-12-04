@@ -11,40 +11,34 @@
 <body>
     
     <header class="entete">
-        <a class="logo" href="index.html">Saguenay–Lac-Saint-Jean</a>
+        <a class="logo" href="index.html">
+    <img src="images/zp.png ">
+</a>
 
         <div class="barre-recherche" role="search">
     <label for="recherche" class="cache">Rechercher un commerce</label>
     <input id="recherche" type="search" placeholder="Rechercher">
 </div>
     <nav>
-        <a href="#paniers">Paniers</a>
+        <a href="html/paniers.html">Paniers</a>
         <a href="#section-carte">Carte</a>
         <a href="#fonctionnement">Aide</a>
-        <a href="#Cueillette">Favoris</a>
+        <a href="html/favoris.html">Favoris</a>
      
     </nav>
 </header>
 <main>
    <section class="banniere">
-    <span class="banniere-mot">ZeroPerdu</span>
+    <div class="banniere-mot" aria-hidden="true">ZeroPerte</div>
 
     <div class="banniere-texte">
-    
         <h1>Sauvez de la bonne nourriture, payez moins</h1>
-        <p>Les invendus de fin de journée des commerces du Saguenay–Lac-Saint-Jean à prix réduit.</p>
-            <p class="badge">Ramassage le jour même</p>
-        <a class="bouton-principal" href="#paniers">Voir les paniers</a>
+        <p>Les invendus de fin de journée des commerces de la région à prix réduit.</p>
+        <p class="badge">Ramassage le jour même</p>
+       <a class="bouton-principal" href="html/paniers.html">Voir les paniers</a>
     </div>
-<div class="diapo" aria-label="Exemples de paniers">
-    <img class="actif" src="image/pain.jpg" alt="Un sac de boulangerie rempli de pains">
-    <img src="image/take.jpg" alt="Des plats à emporter dans des boîtes avec un sac en papier">
-    <img src="image/food.jpg" alt="Des repas de restaurant ">
-    <img src="image/image.jpg" alt="Un sac rempli de produits d'épicerie">
-    <div class="diapo-points"></div>
-</div>
-   
-    </aside>
+
+<img class="banniere-vedette" src="images/fille.jpg" alt="Une femme souriante portant un sac de provisions">
 </section>
 <section id="categories">
     <h2>Catégories populaires</h2>
@@ -56,7 +50,7 @@
 </section>
       
 
-        </section>
+      
              <section id="fonctionnement">
             <h2>Comment ça marche</h2>
             <ol class="etapes">
@@ -69,21 +63,10 @@
         <section id="section-carte">
             <h2>liste des commerces pres de chez vous! </h2>
             <div id="map"></div>
-            <ul id="Listes-commerces"
+            <ul id="liste-commerces"
         </section>
 
        
-        <section id="paniers">
-            <h2>Paniers disponibles</h2>
-            <div id="liste-paniers" class="grille"></div>
-            <p id="aucun-resultat" class="aucun-resultat" hidden>Aucun panier ne correspond à votre recherche.</p>
-        </section>
-         <section id="Cueillette">
-
-            
-            <h2>Mes favoris</h2>
-
-         </section>
 
 
         <section class="commerce">
@@ -102,7 +85,8 @@
             <a href="#">Conditions d'utilisation</a>
             <a href="#">Aide</a>
         </nav>
-        <p>© 2026 NomSite. Tous droits réservés.</p>
+        <p>© 2026 ZeroPerte. Tous droits réservés.</p>
+        <p class="lieu">Saguenay–Lac-Saint-Jean</p>
     </footer>
      <! chemin leaflet>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -115,8 +99,8 @@
   <script src="script.js/data.js"></script>
  <! la carte>
 <script src="script.js/carte.js"></script>
-<script src="script.js/diapo.js"></script>
-</body>
+
+
 
 </body>
 </html>
