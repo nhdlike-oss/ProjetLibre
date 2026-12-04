@@ -125,13 +125,13 @@ a { color: var(--vert); }
     padding: 0 20px;
     border: 0;
     border-radius: 999px;
-    background: white;
+    background: rgb(238, 237, 237);
     color: var(--texte);
     font-size: 16px;
     outline: none;
 }
 .barre-recherche input:focus {
-    box-shadow: 0 0 0 3px var(--vert-clair);
+    box-shadow: 0 0 0 3px var(--vert-fonce);
 }
 .cache {
     position: absolute;
