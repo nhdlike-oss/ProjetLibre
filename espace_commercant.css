@@ -1,0 +1,65 @@
+/* espace_commercant.css : styles de l'espace commerçant */
+.entete-commercant {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 16px;
+}
+
+#espace {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 16px 2rem;
+}
+
+#formPanier {
+    display: grid;
+    gap: 0.5rem;
+}
+
+/* 16 px minimum : évite le zoom automatique sur iPhone */
+#espace input,
+#espace button {
+    font-size: 1rem;
+    padding: 0.6rem;
+}
+
+#espace button {
+    min-height: 44px;           /* zone tactile confortable */
+    cursor: pointer;
+}
+
+#apercuPhoto,
+.panier-photo {
+    width: 100%;
+    max-height: 220px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+#listePaniers {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+}
+
+.panier {
+    display: grid;
+    gap: 0.75rem;
+    padding: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+}
+
+.panier-quantite,
+.panier-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.message-erreur { color: #b00020; }
+.message-succes { color: #1b6e2d; }
