@@ -1,3 +1,43 @@
+
+:root {
+    --blanc: #fbfaf6;
+    --vert: #2F7D32;
+    --vert-fonce: #0E3B20;
+    --vert-pale: #E3F0C8;
+    --vert-clair: #8CC63F;
+    --orange: #C2410C;
+    --orange-fonce: #9A3309;
+    --texte: #12261A;
+    --gris: #4A5A4F;
+    --bordure: #D3DEC4;
+    --champ: #7A9A80;
+}
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--blanc);
+    color: var(--texte);
+}
+
+a { color: var(--vert); }
+
+/* En-tête */
+.entete {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 5vw;
+    background: var(--vert-fonce);
+}
+.logo { font-size: 22px; font-weight: bold; color: white; text-decoration: none; }
+.entete nav { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
+.entete nav a { color: white; text-decoration: none; }
+
+
 /* Filtres par type de commerce */
 .filtres {
     display: flex;
@@ -27,7 +67,7 @@
 }
 .aucun-resultat { color: var(--gris); }
 .intro { margin: 0 0 24px; color: var(--gris); }
-#favoris h1,
+.favoris h1,
 #paniers h1 { margin: 32px 0 8px; color: var(--vert); font-size: 32px; }
 
 /* Carte d'un panier : créée par paniers.js */
@@ -73,3 +113,30 @@
 .coeur:hover { background: var(--vert-pale); }
 .coeur.actif { background: var(--orange); color: white; }
 .coeur:focus-visible { outline: 3px solid var(--vert-clair); outline-offset: 2px; }
+
+/* Recherche */
+.barre-recherche {
+    flex: 1 1 260px;
+    max-width: 480px;
+}
+.barre-recherche input {
+    width: 100%;
+    height: 44px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 999px;
+    background: rgb(238, 237, 237);
+    color: var(--texte);
+    font-size: 16px;
+    outline: none;
+}
+.barre-recherche input:focus {
+    box-shadow: 0 0 0 3px var(--vert-fonce);
+}
+.cache {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+}

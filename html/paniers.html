@@ -4,8 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ZeroPerdu – Paniers disponibles</title>
-    <link rel="stylesheet" href="../accuiel.css">
+    
     <link rel="stylesheet" href="../paniers.css">
+
 </head>
 <body>
 
@@ -13,13 +14,10 @@
         <a class="logo" href="../index.html">Saguenay–Lac-Saint-Jean</a>
 
         <!-- id="recherche" : lu par paniers.js -->
-        <div class="barre-recherche" role="search">
-            <label for="recherche" class="cache">Rechercher un panier ou un commerce</label>
-            <input id="recherche" type="search" placeholder="Rechercher">
-        </div>
+       
 
         <nav>
-            <a href="paniers.html" aria-current="page">Paniers</a>
+           
             <a href="../index.html#section-carte">Carte</a>
             <a href="../index.html#fonctionnement">Aide</a>
             <a href="favoris.html">Favoris</a>
@@ -31,14 +29,20 @@
         <section id="paniers">
             <h1>Paniers disponibles</h1>
             <p class="intro"> Choisissez un panier, puis passez le récupérer au commerce à l'heure indiquée.</p>
-
+             <div class="barre-recherche" role="search">
+            <label for="recherche" class="cache">Rechercher un panier ou un commerce</label>
+            <input id="recherche" type="search" placeholder="Rechercher">
+        </div>
             <!-- id="filtres" et data-type : lus par paniers.js (data-type="" = tous les types) -->
+             <p>
             <div id="filtres" class="filtres" role="group" aria-label="Filtrer par type de commerce">
                 <button type="button" class="actif" data-type="">Tous</button>
                 <button type="button" data-type="boulangerie">Boulangerie</button>
                 <button type="button" data-type="restaurant">Restaurant</button>
                 <button type="button" data-type="epicerie">Épicerie</button>
+                <button type="button" data-type="autre">Autres</button>
             </div>
+             </p>
 
             <!-- Les cartes (nom, prix, ancien prix, quantité, heure) sont créées par paniers.js -->
             <div id="liste-paniers" class="grille"></div>
