@@ -6,7 +6,7 @@
    ==================================================================== */
 
 // ===== RÉGLAGES (à adapter si besoin) ================================
-const db = supabaseClient;                     // <-- nom du client créé dans supabaseClient.js
+const db = client;                     // <-- nom du client créé dans supabaseClient.js
 const TABLE_PANIERS = 'paniers';
 const BUCKET_PHOTOS = 'paniers-photos';
 const PAGE_CONNEXION = 'connexion_commercant.html';
