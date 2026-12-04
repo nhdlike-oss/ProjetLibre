@@ -319,13 +319,38 @@ h2 { color: var(--vert); font-size: 26px; margin: 0 0 16px; }
 
 /* Téléphone */
 @media (max-width: 800px) {
+    /* En-tête : logo + menu en haut, recherche en dessous */
+    .entete {
+        padding: 12px 5vw;
+    }
+    .barre-recherche {
+        order: 3;
+        flex: 1 1 100%;
+        max-width: 100%;
+    }
+    .entete nav {
+        display: flex;
+        gap: 12px;
+    }
+
+    /* Bannière */
     .banniere {
         flex-direction: column;
         align-items: stretch;
         min-height: 0;
         padding: 24px 20px 0;
     }
-    .banniere-texte { max-width: 100%; margin-bottom: 24px; }
+    .banniere .banniere-mot {
+        opacity: 0.1;
+        font-size: 15vw;
+    }
+    .banniere-texte {
+        max-width: 100%;
+        margin-bottom: 24px;
+    }
+    .banniere-texte .badge {
+        margin-bottom: 12px;
+    }
     .banniere .banniere-vedette {
         height: 280px;
         max-width: 100%;

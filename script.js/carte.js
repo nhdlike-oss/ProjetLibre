@@ -85,6 +85,7 @@ function afficherCommerces(commerces) {
         detail.textContent = " – " + commerce.adresse + ", " + commerce.ville +
             " (" + nb + (nb > 1 ? " paniers" : " panier") + ")";
         ligne.appendChild(detail);
+        ligne.dataset.paniers = commerce.paniers.map(function (p) { return p.nom; }).join(" ");
 
         if (marqueur) {
             ligne.classList.add("cliquable");
@@ -109,6 +110,20 @@ async function demarrer() {
         return;
     }
     afficherCommerces(commerces);
+}// ===== Recherche simple =====
+const champRecherche = document.getElementById("recherche");
+
+if (champRecherche) {
+    champRecherche.addEventListener("input", function () {
+        const texte = champRecherche.value.trim().toLowerCase();
+        const lignes = listeCommerces.querySelectorAll("li");
+
+        lignes.forEach(function (ligne) {
+            const contenu = (ligne.textContent + " " + (ligne.dataset.paniers || "")).toLowerCase();
+            const visible = contenu.includes(texte);
+            ligne.style.display = visible ? "" : "none";
+        });
+    });
 }
 
 demarrer();
