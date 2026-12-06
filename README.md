@@ -1,5 +1,5 @@
 # ProjetLibre
-Site Web anti-gaspillage alimentaire ( nom pas encore determiner)
+Site Web anti-gaspillage alimentaire : ZeroPerte https://nhdlike-oss.github.io/ProjetLibre/
 
 Projet libre du cours **8WEB101 - Conception et programmation de sites Web** (UQAC).
 
@@ -22,7 +22,7 @@ Evodie Gaspard
 -  JavaScript
 
 ## Fonctionnalités Principales (a ajuster )
-Inscription et connexion 
+*Inscription et connexion 
 * Publication d'un article avec photo, titre et prix (commerçant)
 * Modification et suppression de ses propres articles (commerçant)
 * Liste des articles publiés (client)
