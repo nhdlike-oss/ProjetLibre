@@ -1,5 +1,5 @@
 # ProjetLibre
-Site Web anti-gaspillage alimentaire : ZeroPerte
+Site Web anti-gaspillage alimentaire : ZeroPerte https://nhdlike-oss.github.io/ProjetLibre/
 
 Projet libre du cours **8WEB101 - Conception et programmation de sites Web** (UQAC).
 
