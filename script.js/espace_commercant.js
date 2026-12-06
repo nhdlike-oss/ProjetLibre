@@ -1,5 +1,5 @@
 /* ====================================================================
-   espace_commercant.js : espace commerçant de ZeroPerdu
+   espace_commercant.js : espace commerçant de ZeroPerte
    - vérifie la connexion et trouve le commerce du commerçant
    - ajoute, modifie, met à jour la quantité et retire des paniers
    Les appels à Supabase sont dans Donnees (data.js).
