@@ -13,9 +13,28 @@
     padding: 0 16px 2rem;
 }
 
-#formPanier {
+/* Mise en page de la page : on neutralise un éventuel flex/grid global du body */
+body.page-commercant {
+    display: block;
+}
+
+/* Les deux formulaires : une colonne, étiquette au-dessus du champ */
+#formPanier,
+#formCommerce {
     display: grid;
     gap: 0.5rem;
+}
+
+#espace label {
+    display: block;
+}
+
+#espace input {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    box-sizing: border-box;
 }
 
 /* 16 px minimum : évite le zoom automatique sur iPhone */
