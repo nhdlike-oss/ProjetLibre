@@ -1,25 +1,31 @@
 /* ====================================================================
    espace_commercant.js : espace commerçant de ZeroPerdu
-   - vérifie la connexion
+   - vérifie la connexion et trouve le commerce du commerçant
    - ajoute, modifie, met à jour la quantité et retire des paniers
-   - envoie la photo vers Supabase Storage
+   Les appels à Supabase sont dans Donnees (data.js).
    ==================================================================== */
 
-// ===== RÉGLAGES (à adapter si besoin) ================================
-const db = client;                     // <-- nom du client créé dans supabaseClient.js
-const TABLE_PANIERS = 'paniers';
-const BUCKET_PHOTOS = 'paniers-photos';
 const PAGE_CONNEXION = 'connexion_commercant.html';
-const TAILLE_MAX_PHOTO = 10 * 1024 * 1024;     // 10 Mo
 
 // ===== ÉLÉMENTS DE LA PAGE ===========================================
 const espace            = document.getElementById('espace');
+const nomCommerce       = document.getElementById('nomCommerce');
 const sectionFormulaire = document.getElementById('sectionFormulaire');
+const sectionListe      = document.getElementById('sectionListe');
+const sectionCommerce   = document.getElementById('sectionCommerce');
+const formCommerce      = document.getElementById('formCommerce');
+const commerceNom       = document.getElementById('commerceNom');
+const commerceType      = document.getElementById('commerceType');
+const commerceVille     = document.getElementById('commerceVille');
+const commerceAdresse   = document.getElementById('commerceAdresse');
+const boutonCommerce    = document.getElementById('boutonCommerce');
+const messageCommerce   = document.getElementById('messageCommerce');
 const titreFormulaire   = document.getElementById('titreFormulaire');
 const formPanier        = document.getElementById('formPanier');
 const idPanier          = document.getElementById('idPanier');
 const nomPanier         = document.getElementById('nomPanier');
 const prixPanier        = document.getElementById('prixPanier');
+const ancienPrixPanier  = document.getElementById('ancienPrixPanier');
 const quantitePanier    = document.getElementById('quantitePanier');
 const heurePanier       = document.getElementById('heurePanier');
 const photoPanier       = document.getElementById('photoPanier');
@@ -33,9 +39,18 @@ const boutonDeconnexion = document.getElementById('boutonDeconnexion');
 
 // ===== ÉTAT ==========================================================
 let utilisateur = null;        // le commerçant connecté
+let commerce = null;           // le commerce du commerçant connecté
 let panierEnEdition = null;    // le panier en cours de modification (ou null)
 
 // ===== OUTILS ========================================================
+// Donnees renvoie { data, error } : on lance l'erreur, ou "refus" si la
+// base n'a touché aucune ligne (policy RLS), sinon on rend data.
+function lireResultat(resultat, refus) {
+    if (resultat.error) throw resultat.error;
+    if (refus && resultat.data.length === 0) throw new Error(refus);
+    return resultat.data;
+}
+
 function afficher(element, texte, estErreur = false) {
     element.textContent = texte;
     element.className = estErreur ? 'message-erreur' : 'message-succes';
@@ -48,7 +63,7 @@ function formaterHeure(heure) {
 
 // ===== CONNEXION =====================================================
 async function verifierSession() {
-    const { data, error } = await db.auth.getUser();
+    const { data, error } = await client.auth.getUser();
     if (error || !data || !data.user) {
         window.location.href = PAGE_CONNEXION;
         return null;
@@ -57,55 +72,20 @@ async function verifierSession() {
 }
 
 boutonDeconnexion.addEventListener('click', async () => {
-    await db.auth.signOut();
+    await client.auth.signOut();
     window.location.href = PAGE_CONNEXION;
 });
 
-db.auth.onAuthStateChange((evenement) => {
+client.auth.onAuthStateChange((evenement) => {
     if (evenement === 'SIGNED_OUT') {
         window.location.href = PAGE_CONNEXION;
     }
 });
 
-// ===== PHOTO =========================================================
-async function televerserPhoto(fichier) {
-    if (!fichier.type.startsWith('image/')) {
-        throw new Error('Le fichier choisi doit être une image.');
-    }
-    if (fichier.size > TAILLE_MAX_PHOTO) {
-        throw new Error('La photo est trop lourde (10 Mo maximum).');
-    }
-
-    const extension = (fichier.type.split('/')[1] || 'jpg').replace(/[^a-z0-9]/gi, '');
-    // Un dossier par commerçant : c'est ce que vérifient les règles de sécurité
-    const chemin = `${utilisateur.id}/${Date.now()}.${extension}`;
-
-    const { error } = await db.storage
-        .from(BUCKET_PHOTOS)
-        .upload(chemin, fichier, { contentType: fichier.type, upsert: false });
-    if (error) throw error;
-
-    const { data } = db.storage.from(BUCKET_PHOTOS).getPublicUrl(chemin);
-    return data.publicUrl;
-}
-
-function cheminDepuisUrl(url) {
-    const repere = `/${BUCKET_PHOTOS}/`;
-    const position = url.indexOf(repere);
-    return position === -1 ? null : decodeURIComponent(url.slice(position + repere.length));
-}
-
-async function supprimerPhoto(url) {
-    // Nettoyage "au mieux" : une erreur ici ne doit pas bloquer le reste
-    if (!url) return;
-    const chemin = cheminDepuisUrl(url);
-    if (!chemin) return;
-    await db.storage.from(BUCKET_PHOTOS).remove([chemin]);
-}
-
-function afficherApercuExistant() {
-    if (panierEnEdition && panierEnEdition.photo_url) {
-        apercuPhoto.src = panierEnEdition.photo_url;
+// ===== PHOTO (adresse de l'image, facultative) =======================
+function montrerApercu(adresse) {
+    if (adresse) {
+        apercuPhoto.src = adresse;
         apercuPhoto.hidden = false;
     } else {
         apercuPhoto.hidden = true;
@@ -113,15 +93,8 @@ function afficherApercuExistant() {
     }
 }
 
-photoPanier.addEventListener('change', () => {
-    const fichier = photoPanier.files[0];
-    if (fichier) {
-        apercuPhoto.src = URL.createObjectURL(fichier);
-        apercuPhoto.hidden = false;
-    } else {
-        afficherApercuExistant();
-    }
-});
+apercuPhoto.addEventListener('error', () => { apercuPhoto.hidden = true; });
+photoPanier.addEventListener('input', () => montrerApercu(photoPanier.value.trim()));
 
 // ===== FORMULAIRE ====================================================
 function lireChampsFormulaire() {
@@ -129,13 +102,23 @@ function lireChampsFormulaire() {
     const prix     = Number.parseFloat(prixPanier.value);
     const quantite = Number.parseInt(quantitePanier.value, 10);
     const heure    = heurePanier.value;
+    const photo    = photoPanier.value.trim();
+    const ancienTexte = ancienPrixPanier.value.trim();
 
     if (!nom) throw new Error('Le nom est obligatoire.');
     if (!Number.isFinite(prix) || prix < 0) throw new Error('Le prix doit être un nombre positif ou nul.');
     if (!Number.isInteger(quantite) || quantite < 0) throw new Error('La quantité doit être un entier positif ou nul.');
     if (!heure) throw new Error("L'heure de ramassage est obligatoire.");
 
-    return { nom, prix, quantite, heure_ramassage: heure };
+    let ancien_prix = null;
+    if (ancienTexte !== '') {
+        ancien_prix = Number.parseFloat(ancienTexte);
+        if (!Number.isFinite(ancien_prix) || ancien_prix <= prix) {
+            throw new Error("L'ancien prix doit être supérieur au prix actuel (ou laissé vide).");
+        }
+    }
+
+    return { nom, prix, ancien_prix, quantite, heure_ramassage: heure, photo: photo || null };
 }
 
 function reinitialiserFormulaire() {
@@ -145,7 +128,7 @@ function reinitialiserFormulaire() {
     titreFormulaire.textContent = 'Ajouter un panier';
     boutonEnvoyer.textContent = 'Ajouter le panier';
     boutonAnnuler.hidden = true;
-    afficherApercuExistant();
+    montrerApercu('');
 }
 
 function commencerModification(panier) {
@@ -153,15 +136,16 @@ function commencerModification(panier) {
     idPanier.value = panier.id;
     nomPanier.value = panier.nom;
     prixPanier.value = panier.prix;
+    ancienPrixPanier.value = panier.ancien_prix ?? '';
     quantitePanier.value = panier.quantite;
     heurePanier.value = formaterHeure(panier.heure_ramassage);
-    photoPanier.value = '';
+    photoPanier.value = panier.photo ?? '';
+    montrerApercu(panier.photo);
 
     titreFormulaire.textContent = 'Modifier le panier';
     boutonEnvoyer.textContent = 'Enregistrer les modifications';
     boutonAnnuler.hidden = false;
     messagePanier.textContent = '';
-    afficherApercuExistant();
     sectionFormulaire.scrollIntoView({ behavior: 'smooth' });
 }
 
@@ -177,35 +161,20 @@ formPanier.addEventListener('submit', async (evenement) => {
 
     try {
         const champs = lireChampsFormulaire();
-        const fichier = photoPanier.files[0];
-        const anciennePhoto = panierEnEdition ? panierEnEdition.photo_url : null;
-
-        if (fichier) {
-            champs.photo_url = await televerserPhoto(fichier);
-        }
 
         if (panierEnEdition) {
-            // .select() renvoie les lignes modifiées : vide = la base a refusé (pas votre panier)
-            const { data, error } = await db.from(TABLE_PANIERS)
-                .update(champs)
-                .eq('id', panierEnEdition.id)
-                .eq('commercant_id', utilisateur.id)
-                .select();
-            if (error) throw error;
-            if (!data || data.length === 0) {
-                throw new Error("Modification refusée : ce panier ne vous appartient pas.");
-            }
-            if (fichier) await supprimerPhoto(anciennePhoto);
+            lireResultat(await Donnees.modifierPanier(panierEnEdition.id, champs),
+                'Modification refusée : ce panier ne vous appartient pas.');
             afficher(messagePanier, 'Panier modifié.');
         } else {
-            champs.commercant_id = utilisateur.id;
-            const { error } = await db.from(TABLE_PANIERS).insert(champs);
-            if (error) throw error;
+            lireResultat(await Donnees.ajouterPanier({ ...champs, commerce: commerce.id }));
             afficher(messagePanier, 'Panier ajouté.');
         }
 
+        const message = messagePanier.textContent;
         reinitialiserFormulaire();
         await chargerPaniers();
+        afficher(messagePanier, message);
     } catch (erreur) {
         afficher(messagePanier, erreur.message || 'Une erreur est survenue.', true);
     } finally {
@@ -215,24 +184,21 @@ formPanier.addEventListener('submit', async (evenement) => {
 
 // ===== LISTE DES PANIERS =============================================
 async function chargerPaniers() {
-    const { data, error } = await db.from(TABLE_PANIERS)
-        .select('*')
-        .eq('commercant_id', utilisateur.id)
-        .order('created_at', { ascending: false });
-
-    if (error) {
-        afficher(messageListe, 'Impossible de charger vos paniers : ' + error.message, true);
+    let paniers;
+    try {
+        paniers = lireResultat(await Donnees.lirePaniersDuCommerce(commerce.id));
+    } catch (erreur) {
+        afficher(messageListe, 'Impossible de charger vos paniers : ' + erreur.message, true);
         return;
     }
 
     listePaniers.replaceChildren();
-    if (data.length === 0) {
+    if (paniers.length === 0) {
         afficher(messageListe, "Vous n'avez aucun panier pour le moment.");
         return;
     }
-    if (messageListe.className === 'message-erreur') messageListe.textContent = '';
-
-    data.forEach((panier) => listePaniers.appendChild(creerElementPanier(panier)));
+    messageListe.textContent = '';
+    paniers.forEach((panier) => listePaniers.appendChild(creerElementPanier(panier)));
 }
 
 function creerElementPanier(panier) {
@@ -240,11 +206,12 @@ function creerElementPanier(panier) {
     li.className = 'panier';
     li.dataset.id = panier.id;
 
-    if (panier.photo_url) {
+    if (panier.photo) {
         const img = document.createElement('img');
         img.className = 'panier-photo';
-        img.src = panier.photo_url;
+        img.src = panier.photo;
         img.alt = 'Photo du panier ' + panier.nom;
+        img.addEventListener('error', () => img.remove());
         li.appendChild(img);
     }
 
@@ -252,7 +219,12 @@ function creerElementPanier(panier) {
     titre.textContent = panier.nom;
 
     const details = document.createElement('p');
-    details.textContent = `${Number(panier.prix).toFixed(2)} $ · Ramassage à ${formaterHeure(panier.heure_ramassage)}`;
+    let texte = `${Number(panier.prix).toFixed(2)} $`;
+    if (panier.ancien_prix !== null && panier.ancien_prix !== undefined) {
+        texte += ` (au lieu de ${Number(panier.ancien_prix).toFixed(2)} $)`;
+    }
+    texte += ` · Ramassage à ${formaterHeure(panier.heure_ramassage)}`;
+    details.textContent = texte;
 
     // Mise à jour rapide de la quantité
     const blocQuantite = document.createElement('div');
@@ -295,53 +267,82 @@ async function mettreAJourQuantite(panier, valeur) {
         afficher(messageListe, 'La quantité doit être un entier positif ou nul.', true);
         return;
     }
-
-    const { data, error } = await db.from(TABLE_PANIERS)
-        .update({ quantite })
-        .eq('id', panier.id)
-        .eq('commercant_id', utilisateur.id)
-        .select();
-
-    if (error) {
-        afficher(messageListe, 'Erreur : ' + error.message, true);
-    } else if (!data || data.length === 0) {
-        afficher(messageListe, 'Modification refusée : ce panier ne vous appartient pas.', true);
-    } else {
-        afficher(messageListe, 'Quantité mise à jour.');
+    try {
+        lireResultat(await Donnees.modifierPanier(panier.id, { quantite }),
+            'Modification refusée : ce panier ne vous appartient pas.');
         await chargerPaniers();
+        afficher(messageListe, 'Quantité mise à jour.');
+    } catch (erreur) {
+        afficher(messageListe, 'Erreur : ' + erreur.message, true);
     }
 }
 
 async function retirerPanier(panier) {
     if (!confirm(`Retirer le panier « ${panier.nom} » ?`)) return;
-
-    const { data, error } = await db.from(TABLE_PANIERS)
-        .delete()
-        .eq('id', panier.id)
-        .eq('commercant_id', utilisateur.id)
-        .select();
-
-    if (error) {
-        afficher(messageListe, 'Erreur : ' + error.message, true);
-        return;
+    try {
+        lireResultat(await Donnees.supprimerPanier(panier.id),
+            'Suppression refusée : ce panier ne vous appartient pas.');
+        if (panierEnEdition && panierEnEdition.id === panier.id) reinitialiserFormulaire();
+        await chargerPaniers();
+        afficher(messageListe, 'Panier retiré.');
+    } catch (erreur) {
+        afficher(messageListe, 'Erreur : ' + erreur.message, true);
     }
-    if (!data || data.length === 0) {
-        afficher(messageListe, 'Suppression refusée : ce panier ne vous appartient pas.', true);
-        return;
-    }
-
-    await supprimerPhoto(panier.photo_url);
-    if (panierEnEdition && panierEnEdition.id === panier.id) reinitialiserFormulaire();
-    await chargerPaniers();
-    afficher(messageListe, 'Panier retiré.');
 }
+
+// ===== CRÉATION DU COMMERCE (premier passage) =======================
+function afficherEspaceComplet() {
+    sectionCommerce.hidden = true;
+    sectionFormulaire.hidden = false;
+    sectionListe.hidden = false;
+    nomCommerce.textContent = commerce.nom;
+}
+
+formCommerce.addEventListener('submit', async (evenement) => {
+    evenement.preventDefault();
+    boutonCommerce.disabled = true;
+    afficher(messageCommerce, 'Création en cours…');
+    try {
+        const lignes = lireResultat(await Donnees.creerCommerce(utilisateur.id, {
+            nom: commerceNom.value.trim(),
+            type: commerceType.value.trim(),
+            ville: commerceVille.value.trim(),
+            adresse: commerceAdresse.value.trim()
+        }));
+        commerce = lignes[0];
+        afficherEspaceComplet();
+        await chargerPaniers();
+    } catch (erreur) {
+        afficher(messageCommerce, erreur.message || 'Une erreur est survenue.', true);
+    } finally {
+        boutonCommerce.disabled = false;
+    }
+});
 
 // ===== DÉMARRAGE =====================================================
 async function demarrer() {
     espace.hidden = true;                 // caché tant que la connexion n'est pas vérifiée
     utilisateur = await verifierSession();
     if (!utilisateur) return;
+
+    try {
+        commerce = lireResultat(await Donnees.lireCommerceDe(utilisateur.id))[0] || null;
+    } catch (erreur) {
+        espace.hidden = false;
+        sectionFormulaire.hidden = true;
+        afficher(messageListe, 'Erreur : ' + erreur.message, true);
+        return;
+    }
+
     espace.hidden = false;
+    if (!commerce) {
+        // Premier passage : il faut d'abord créer le commerce
+        sectionCommerce.hidden = false;
+        sectionFormulaire.hidden = true;
+        sectionListe.hidden = true;
+        return;
+    }
+    afficherEspaceComplet();
     await chargerPaniers();
 }
 
