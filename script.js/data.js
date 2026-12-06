@@ -18,6 +18,49 @@ const Donnees = {
       .in("id", ids);
   },
 
-  // -- Autres fonctions (carte, espace commerçant) : à ajouter ici --
+  // -- Espace commerçant --
+
+  // Le commerce du commerçant connecté (data = tableau, vide s'il n'en a pas)
+  async lireCommerceDe(idUtilisateur) {
+    return await client
+      .from("commerces")
+      .select("id, nom")
+      .eq("proprietaire", idUtilisateur)
+      .order("id")
+      .limit(1);
+  },
+
+  // Crée le commerce du commerçant (la policy impose proprietaire = auth.uid())
+  async creerCommerce(idUtilisateur, champs) {
+    return await client
+      .from("commerces")
+      .insert({ ...champs, proprietaire: idUtilisateur })
+      .select("id, nom");
+  },
+
+  // Tous les paniers d'un commerce, même ceux à quantité 0
+  async lirePaniersDuCommerce(idCommerce) {
+    return await client
+      .from("paniers")
+      .select("id, nom, prix, ancien_prix, quantite, heure_ramassage, photo")
+      .eq("commerce", idCommerce)
+      .order("heure_ramassage");
+  },
+
+  async ajouterPanier(champs) {
+    return await client.from("paniers").insert(champs);
+  },
+
+  // .select() renvoie les lignes touchées : data vide = la policy RLS a refusé
+  async modifierPanier(idPanier, champs) {
+    return await client.from("paniers").update(champs).eq("id", idPanier).select();
+  },
+
+  async supprimerPanier(idPanier) {
+    return await client.from("paniers").delete().eq("id", idPanier).select();
+  },
+
+  // -- Autres fonctions (carte) : à ajouter ici --
+
 
 };
