@@ -63,4 +63,9 @@ const Donnees = {
   // -- Autres fonctions (carte) : à ajouter ici --
 
 
+ async lireCommercesCarte() {
+    return await client
+      .from("commerces")
+      .select("*, paniers(*)");
+  },
 };

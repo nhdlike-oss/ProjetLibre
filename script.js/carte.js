@@ -1,5 +1,5 @@
 async function chargerCommercesCarte() {
-    const resultat = await client.from('commerces').select('*, paniers(*)');
+    const resultat = await Donnees.lireCommercesCarte();
 
     if (resultat.error) {
         console.error(resultat.error);
@@ -11,40 +11,25 @@ async function chargerCommercesCarte() {
 const zoneCarte = document.getElementById("map");
 const listeCommerces = document.getElementById("liste-commerces");
 
+// Si Leaflet ne charge pas, on cache la carte et on garde la liste
 let map = null;
-
-if (typeof L !== "undefined" && zoneCarte) {
-
-    map = L.map("map").setView([48.4280, -71.0686], 12);
-
-    const fondCarte = L.tileLayer(
-        "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
-        {
-            attribution: "&copy; OpenStreetMap",
-            maxZoom: 19
-        }
-    );
-
-    fondCarte.addTo(map);
-
-    fondCarte.on("tileerror", function (e) {
-        console.error("Erreur de chargement des tuiles :", e);
-    });
-
-    L.circle([48.4284, -71.0686], {
-        color: "#347B42",
-        fillColor: "#347B42",
-        fillOpacity: 0.15,
-        radius: 3000
+if (typeof L !== "undefined") {
+    map = L.map("map").setView([48.4280, -71.0686], 9);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: "&copy; OpenStreetMap"
     }).addTo(map);
 
-    map.whenReady(function () {
-        map.invalidateSize();
-    });
-
+    // Un cercle autour de la zone de Chicoutimi
+    L.circle([48.4284, -71.0686], {
+        color: "#d84322",
+        fillColor: "#d75949",
+        fillOpacity: 0.3,
+        radius: 3000
+    }).addTo(map);
 } else {
-    if (zoneCarte) zoneCarte.hidden = true;
+    zoneCarte.hidden = true;
 }
+
 function creerPopup(commerce) {
     const popup = document.createElement("div");
 
@@ -126,6 +111,7 @@ async function demarrer() {
     }
     afficherCommerces(commerces);
 }
+
 // ===== Recherche simple =====
 const champRecherche = document.getElementById("recherche");
 
@@ -135,7 +121,8 @@ if (champRecherche) {
         const lignes = listeCommerces.querySelectorAll("li");
 
         lignes.forEach(function (ligne) {
-            const visible = ligne.textContent.toLowerCase().includes(texte);
+            const contenu = (ligne.textContent + " " + (ligne.dataset.paniers || "")).toLowerCase();
+            const visible = contenu.includes(texte);
             ligne.style.display = visible ? "" : "none";
         });
     });
