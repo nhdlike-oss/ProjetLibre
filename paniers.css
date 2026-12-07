@@ -118,6 +118,7 @@ a { color: var(--vert); }
 .barre-recherche {
     flex: 1 1 260px;
     max-width: 480px;
+    margin-bottom: 16px;   /* espace entre la recherche et les filtres */
 }
 .barre-recherche input {
     width: 100%;
