@@ -1,41 +1,77 @@
-/* espace_commercant.css : styles de l'espace commerçant */
+/* espace_commercant.css : styles de l'espace commerçant
+   Utilise les variables de couleur de style.css (--vert, --orange, --bordure…) */
+
+/* style.css centre le body avec flex (pour la page de connexion) : ici on veut une page normale */
+body.page-commercant {
+    display: block;
+    min-height: 0;
+}
+
 .entete-commercant {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 1rem;
     padding: 1rem 16px;
+    border-bottom: 1px solid var(--bordure);
+}
+.entete-commercant h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    color: var(--vert-fonce);
 }
 
 #espace {
-    max-width: 900px;
+    max-width: 700px;
     margin: 0 auto;
-    padding: 0 16px 2rem;
+    padding: 1rem 16px 2rem;
 }
 
-#formPanier {
+#nomCommerce {
+    margin: 0 0 1rem;
+    font-weight: bold;
+    color: var(--gris);
+}
+
+/* Les deux formulaires : une colonne, étiquette au-dessus du champ */
+#formPanier,
+#formCommerce {
     display: grid;
     gap: 0.5rem;
 }
-
-/* 16 px minimum : évite le zoom automatique sur iPhone */
-#espace input,
-#espace button {
-    font-size: 1rem;
-    padding: 0.6rem;
+#espace label {
+    display: block;
+}
+#espace input {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
 }
 
-#espace button {
-    min-height: 44px;           /* zone tactile confortable */
+/* Boutons de la page (ceux hors <form> n'héritent pas du style de style.css) */
+#espace button,
+#boutonDeconnexion {
+    min-height: 44px;                  /* zone tactile confortable */
+    padding: 0 18px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--vert);
+    color: white;
+    font-size: 1rem;
     cursor: pointer;
 }
+#espace button:hover,
+#boutonDeconnexion:hover { background: var(--vert-fonce); }
+#espace #boutonAnnuler { background: var(--gris); }
+#espace .panier-actions button:last-child { background: var(--orange); }
+#espace .panier-actions button:last-child:hover { background: var(--orange-fonce); }
 
 #apercuPhoto,
 .panier-photo {
     width: 100%;
     max-height: 220px;
     object-fit: cover;
-    border-radius: 8px;
+    border-radius: 10px;
 }
 
 #listePaniers {
@@ -44,14 +80,16 @@
     display: grid;
     gap: 1rem;
 }
-
 .panier {
     display: grid;
-    gap: 0.75rem;
+    gap: 0.5rem;
     padding: 1rem;
-    border: 1px solid #ddd;
-    border-radius: 10px;
+    border: 1px solid var(--bordure);
+    border-radius: 12px;
+    background: white;
 }
+.panier h3,
+.panier p { margin: 0; }
 
 .panier-quantite,
 .panier-actions {
@@ -60,6 +98,9 @@
     flex-wrap: wrap;
     align-items: center;
 }
+#espace .panier-quantite input {
+    width: 6rem;
+}
 
-.message-erreur { color: #b00020; }
-.message-succes { color: #1b6e2d; }
+.message-erreur { color: var(--orange); }
+.message-succes { color: var(--vert); }

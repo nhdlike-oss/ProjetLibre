@@ -67,7 +67,7 @@ a { color: var(--vert); }
 }
 .aucun-resultat { color: var(--gris); }
 .intro { margin: 0 0 24px; color: var(--gris); }
-.favoris h1,
+#favoris h1,
 #paniers h1 { margin: 32px 0 8px; color: var(--vert); font-size: 32px; }
 
 /* Carte d'un panier : créée par paniers.js */
@@ -139,4 +139,28 @@ a { color: var(--vert); }
     height: 1px;
     overflow: hidden;
     clip: rect(0 0 0 0);
+}
+/* Marges sur les côtés du contenu */
+main { padding: 0 5vw 40px; }
+
+/* Format téléphone (écran de 600px de large ou moins) */
+@media (max-width: 600px) {
+    .entete { padding: 12px 16px; }
+    .logo { font-size: 20px; }
+    .entete nav { gap: 16px; }
+    .entete nav a { padding: 8px 0; } /* plus facile à toucher avec le doigt */
+
+    #favoris h1,
+    #paniers h1 { margin-top: 20px; font-size: 24px; }
+
+    .barre-recherche { max-width: none; }
+
+    /* Les filtres défilent de gauche à droite sur une seule ligne */
+    .filtres { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 8px; }
+    .filtres button { flex: 0 0 auto; padding: 10px 16px; white-space: nowrap; }
+
+    /* Une seule carte par ligne */
+    .grille { grid-template-columns: 1fr; gap: 16px; }
+
+    .coeur { width: 44px; height: 44px; }
 }
