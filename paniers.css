@@ -164,3 +164,5 @@ main { padding: 0 5vw 40px; }
 
     .coeur { width: 44px; height: 44px; }
 }
+.logo img { filter: none; height: 52px; width: auto; }
+.grille { max-height: none; overflow: visible; padding-right: 0; }
