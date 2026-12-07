@@ -90,7 +90,7 @@ function afficherCommerces(commerces) {
         if (marqueur) {
             ligne.classList.add("cliquable");
             ligne.addEventListener("click", function () {
-                map.setView([commerce.latitude, commerce.longitude], 14);
+                                map.setView([commerce.latitude, commerce.longitude], 15, { animate: false });
                 marqueur.openPopup();
                 zoneCarte.scrollIntoView({ behavior: "smooth", block: "center" });
             });
