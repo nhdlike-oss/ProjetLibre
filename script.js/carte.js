@@ -15,10 +15,13 @@ const listeCommerces = document.getElementById("liste-commerces");
 let map = null;
 if (typeof L !== "undefined") {
   map = L.map("map").setView([48.428, -71.0686], 9);
-  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    attribution: "&copy; OpenStreetMap",
-  }).addTo(map);
-
+  L.tileLayer(
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+    {
+      attribution: "Tiles &copy; Esri",
+      maxZoom: 19,
+    },
+  ).addTo(map);
   // Un cercle autour de la zone de Chicoutimi
   L.circle([48.4284, -71.0686], {
     color: "#d84322",
