@@ -9,21 +9,36 @@
 </head>
 <body class="page-commercant">
     <header class="entete-commercant">
-        <h1>Espace commerçant</h1>
+        <h1 id="titreEspace">Espace commerçant</h1>
         <button type="button" id="boutonDeconnexion">Se déconnecter</button>
     </header>
     <main id="espace">
-        <p id="nomCommerce"></p>
         <section id="sectionCommerce" hidden>
             <h2>Créer mon commerce</h2>
             <p>Avant d'ajouter des paniers, indiquez les informations de votre commerce.</p>
             <form id="formCommerce">
                 <label for="commerceNom">Nom du commerce</label>
                 <input id="commerceNom" type="text" required>
-                <label for="commerceType">Type (boulangerie, épicerie…)</label>
-                <input id="commerceType" type="text" required>
+                <label for="commerceType">Type de commerce</label>
+                    <select id="commerceType" required>
+                        <option value="" disabled selected>Choisir un type</option>
+                        <option value="boulangerie">Boulangerie</option>
+                        <option value="restaurant">Restaurant</option>
+                        <option value="épicerie">Épicerie</option>
+                        <option value="autres">Autre</option>
+                    </select>
                 <label for="commerceVille">Ville</label>
-                <input id="commerceVille" type="text" required>
+                <select id="commerceVille" required>
+                    <option value="" disabled selected>Choisir une ville</option>
+                        <option value="Chicoutimi">Chicoutimi</option>
+                        <option value="Jonquière">Jonquière</option>
+                        <option value="La Baie">La Baie</option>
+                        <option value="Alma">Alma</option>
+                        <option value="Roberval">Roberval</option>
+                        <option value="Saint-Félicien">Saint-Félicien</option>
+                        <option value="Dolbeau-Mistassini">Dolbeau-Mistassini</option>
+                        <option value="Métabetchouan–Lac-à-la-Croix">Métabetchouan–Lac-à-la-Croix</option>
+                </select>
                 <label for="commerceAdresse">Adresse</label>
                 <input id="commerceAdresse" type="text" required>
                 <button type="submit" id="boutonCommerce">Créer mon commerce</button>
@@ -44,8 +59,13 @@
                 <input id="quantitePanier" name="quantite" type="number" min="0" step="1" required>
                 <label for="heurePanier">Heure de ramassage</label>
                 <input id="heurePanier" name="heure" type="time" required>
-                <label for="photoPanier">Photo (adresse de l'image, facultatif)</label>
-                <input id="photoPanier" name="photo" type="text" placeholder="https://… ou images/panier.jpg">
+                <span class="etiquette">Photo du panier</span>
+                <!--clic ouvre l'appareil photo (téléphone) ou les fichiers (ordinateur) -->
+                <label for="photoPanier" class="bouton-photo">
+                    <span aria-hidden="true">📷</span>
+                    <span id="textePhoto">Prendre une photo de votre panier</span>
+                </label>
+                <input id="photoPanier" type="file" accept="image/*" capture="environment" hidden>
                 <img id="apercuPhoto" alt="Aperçu de la photo" hidden>
                 <button type="submit" id="boutonEnvoyer">Ajouter le panier</button>
                 <button type="button" id="boutonAnnuler" hidden>Annuler la modification</button>
