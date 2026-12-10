@@ -51,7 +51,7 @@ const Donnees = {
       .from("paniers")
       .select("id, nom, prix, ancien_prix, quantite, heure_ramassage, photo")
       .eq("commerce", idCommerce)
-      .order("heure_ramassage");
+      .order("id", { ascending: false });   // le plus récent en premier
   },
 
   async ajouterPanier(champs) {
