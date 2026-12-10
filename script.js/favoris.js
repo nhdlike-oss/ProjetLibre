@@ -39,9 +39,15 @@ function formaterPrix(montant) {
   return Number(montant).toLocaleString("fr-CA", { style: "currency", currency: "CAD" });
 }
 
+// Zone qui remplace la photo quand le commerçant n'en a pas mis.
+function creerPhotoVide() {
+  const vide = document.createElement("div");
+  vide.className = "photo-vide";
+  vide.textContent = "Photo non disponible";
+  return vide;
+}
+
 // Construit la carte d'un panier favori (même structure que sur la page Paniers,
-// pour réutiliser le même CSS). On utilise createElement + textContent
-// (jamais innerHTML) pour se protéger des attaques XSS.
 function creerCarte(p) {
   const carte = document.createElement("article");
   carte.className = "carte-panier";
@@ -60,11 +66,16 @@ function creerCarte(p) {
   carte.append(coeur);
 
 
+   // La zone photo est toujours présente, pour que toutes les cartes aient la même forme.
+  // Sans photo (ou si l'image ne se charge pas), on affiche une zone vide de même taille.
   if (p.photo) {
     const img = document.createElement("img");
     img.src = p.photo;
     img.alt = p.nom;
+    img.addEventListener("error", () => img.replaceWith(creerPhotoVide()));
     carte.append(img);
+  } else {
+    carte.append(creerPhotoVide());
   }
 
   const titre = document.createElement("h3");

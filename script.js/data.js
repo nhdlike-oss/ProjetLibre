@@ -67,8 +67,6 @@ const Donnees = {
     return await client.from("paniers").delete().eq("id", idPanier).select();
   },
 
-  // -- Autres fonctions (carte) : à ajouter ici --
-
 
  async lireCommercesCarte() {
     return await client

@@ -1,4 +1,4 @@
-// Logique de la page Paniers : affichage des cartes, recherche, filtres.
+// affichage des cartes, recherche, filtres.
 // Les données viennent de Donnees.lirePaniers() (data.js).
 
 let tousLesPaniers = [];
@@ -10,6 +10,7 @@ const liste = document.getElementById("liste-paniers");
 const messageVide = document.getElementById("aucun-panier");
 const params = new URLSearchParams(window.location.search);
 champRecherche.value = params.get("recherche") || "";
+
 // Récupère les paniers une seule fois au chargement de la page.
 // En cas d'erreur (réseau, règle RLS…), on l'affiche dans la console
 // et on prévient le visiteur au lieu de laisser une page vide.
@@ -51,7 +52,7 @@ function formaterPrix(montant) {
   });
 }
 
-// Cœur plein (♥) ou vide (♡) selon si le panier est dans les favoris.
+// Cœur plein ou vide selon si le panier est dans les favoris.
 function mettreAJourCoeur(bouton, id) {
   const favori = Local.estFavori(id);
   bouton.textContent = favori ? "♥" : "♡";
@@ -62,8 +63,14 @@ function mettreAJourCoeur(bouton, id) {
   );
 }
 
-// On construit la carte avec createElement + textContent (et pas innerHTML) :
-// le texte venant de la base ne peut pas injecter de HTML ou de script (protection XSS).
+// Zone qui remplace la photo quand le commerçant n'en a pas mis.
+function creerPhotoVide() {
+  const vide = document.createElement("div");
+  vide.className = "photo-vide";
+  vide.textContent = "Photo non disponible";
+  return vide;
+}
+
 function creerCarte(p) {
   const carte = document.createElement("article");
   carte.className = "carte-panier";
@@ -79,11 +86,16 @@ function creerCarte(p) {
   });
   carte.append(coeur);
 
+   // La zone photo est toujours présente, pour que toutes les cartes aient la même forme.
+  // Sans photo (ou si l'image ne se charge pas), on affiche une zone vide de même taille.
   if (p.photo) {
     const img = document.createElement("img");
     img.src = p.photo;
     img.alt = p.nom;
+    img.addEventListener("error", () => img.replaceWith(creerPhotoVide()));
     carte.append(img);
+  } else {
+    carte.append(creerPhotoVide());
   }
 
   const titre = document.createElement("h3");
