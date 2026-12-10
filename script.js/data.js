@@ -1,14 +1,21 @@
 const Donnees = {
 
   // -- Page Paniers et page Favoris --
+  // Si Paniers encore disponibles : quantité > 0, ramassage aujourd'hui,
+  // et heure de ramassage pas encore passée (heure du visiteur, au Québec).
   async lirePaniers() {
+    const maintenant = new Date();
+    const aujourdhui = maintenant.toLocaleDateString("en-CA");      // ex. "2026-12-10"
+    const heureActuelle = maintenant.toTimeString().slice(0, 5);    // ex. "06:39"
+
     return await client
       .from("paniers")
       .select("id, nom, prix, ancien_prix, quantite, heure_ramassage, photo, commerces(id, nom, type, ville, adresse, latitude, longitude)")
       .gt("quantite", 0)
+      .eq("date_ramassage", aujourdhui)
+      .gte("heure_ramassage", heureActuelle)
       .order("heure_ramassage");
   },
-
   // Page Favoris : seulement les paniers dont l'id est dans la liste
   // enregistrée dans le navigateur (Local.lireFavoris()).
   async lirePaniersParIds(ids) {
