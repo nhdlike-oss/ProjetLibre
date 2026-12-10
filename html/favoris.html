@@ -1,47 +1,43 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ZeroPerte – Mes favoris</title>
-    <link rel="stylesheet" href="../accuiel.css">
-    <link rel="stylesheet" href="../paniers.css">
-</head>
-<body>
+    <link rel="icon" type="image/png" href="../images/zp.png" />
+    <link rel="stylesheet" href="../accuiel.css" />
+    <link rel="stylesheet" href="../paniers.css" />
+  </head>
+  <body>
+    <header class="entete">
+      <a class="logo" href="../index.html">
+        <img src="../images/zp.png" alt="ZeroPerte – retour à l'accueil" />
+      </a>
 
-        <header class="entete">
-        <a class="logo" href="../index.html">
-            <img src="../images/zp.png" alt="ZeroPerte – retour à l'accueil">
-        </a>
-
-        <nav>
-            <a href="paniers.html">Paniers</a>
-            <a href="../index.html#section-carte">Carte</a>
-            <a href="../index.html#fonctionnement">Aide</a>
-        </nav>
+      <nav>
+        <a href="paniers.html">Paniers</a>
+        <a href="../index.html#section-carte">Carte</a>
+        <a href="../index.html#fonctionnement">Aide</a>
+      </nav>
     </header>
 
     <main>
+      <section id="favoris">
+        <h1>Mes favoris</h1>
+        <p class="intro">Les paniers que vous aimez sont gardés ici.</p>
 
-        <section id="favoris">
-            <h1>Mes favoris</h1>
-            <p class="intro">Les paniers que vous aimez sont gardés ici.</p>
-
-            <!-- Les cartes sont créées par le JavaScript dans #liste-favoris -->
-            <div id="liste-favoris" class="grille"></div>
-            <p id="aucun-favori" class="aucun-resultat" hidden>Vous n'avez pas encore de panier favori.</p>
-
-           
-        </section>
-
+        <!-- Les cartes sont créées par le JavaScript dans #liste-favoris -->
+        <div id="liste-favoris" class="grille"></div>
+        <p id="aucun-favori" class="aucun-resultat" hidden>
+          Vous n'avez pas encore de panier favori.
+        </p>
+      </section>
     </main>
-
-    
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="../script.js/supabaseClient.js"></script>
     <script src="../script.js/local.js"></script>
     <script src="../script.js/data.js"></script>
     <script src="../script.js/favoris.js"></script>
-</body>
+  </body>
 </html>

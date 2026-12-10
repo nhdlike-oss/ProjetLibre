@@ -1,62 +1,66 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ZeroPerte – Paniers disponibles</title>
-    
-    <link rel="stylesheet" href="../paniers.css">
+    <link rel="icon" type="image/png" href="../images/zp.png" />
 
-</head>
-<body>
+    <link rel="stylesheet" href="../paniers.css" />
+  </head>
+  <body>
+    <header class="entete">
+      <a class="logo" href="../index.html">
+        <img src="../images/zp.png" alt="ZeroPerte – retour à l'accueil" />
+      </a>
 
-        <header class="entete">
-        <a class="logo" href="../index.html">
-            <img src="../images/zp.png" alt="ZeroPerte – retour à l'accueil">
-        </a>
-
-        <nav>
-            <a href="../index.html#section-carte">Carte</a>
-            <a href="../index.html#fonctionnement">Aide</a>
-            <a href="favoris.html">Favoris</a>
-        </nav>
+      <nav>
+        <a href="../index.html#section-carte">Carte</a>
+        <a href="../index.html#fonctionnement">Aide</a>
+        <a href="favoris.html">Favoris</a>
+      </nav>
     </header>
 
     <main>
-
-        <section id="paniers">
-            <h1>Paniers disponibles</h1>
-            <p class="intro"> Choisissez un panier, puis passez le récupérer au commerce à l'heure indiquée.</p>
-             <div class="barre-recherche" role="search">
-            <label for="recherche" class="cache">Rechercher un panier ou un commerce</label>
-            <input id="recherche" type="search" placeholder="Rechercher">
+      <section id="paniers">
+        <h1>Paniers disponibles</h1>
+        <p class="intro">
+          Choisissez un panier, puis passez le récupérer au commerce à l'heure
+          indiquée.
+        </p>
+        <div class="barre-recherche" role="search">
+          <label for="recherche" class="cache"
+            >Rechercher un panier ou un commerce</label
+          >
+          <input id="recherche" type="search" placeholder="Rechercher" />
         </div>
-            <!-- id="filtres" et data-type : lus par paniers.js (data-type="" = tous les types) -->
-             
-            <div id="filtres" class="filtres" role="group" aria-label="Filtrer par type de commerce">
-                <button type="button" class="actif" data-type="">Tous</button>
-                <button type="button" data-type="boulangerie">Boulangerie</button>
-                <button type="button" data-type="restaurant">Restaurant</button>
-                <button type="button" data-type="epicerie">Épicerie</button>
-                <button type="button" data-type="autre">Autres</button>
-            </div>
+        <!-- id="filtres" et data-type : lus par paniers.js (data-type="" = tous les types) -->
 
+        <div
+          id="filtres"
+          class="filtres"
+          role="group"
+          aria-label="Filtrer par type de commerce"
+        >
+          <button type="button" class="actif" data-type="">Tous</button>
+          <button type="button" data-type="boulangerie">Boulangerie</button>
+          <button type="button" data-type="restaurant">Restaurant</button>
+          <button type="button" data-type="epicerie">Épicerie</button>
+          <button type="button" data-type="autre">Autres</button>
+        </div>
 
-            <!-- Les cartes (nom, prix, ancien prix, quantité, heure) sont créées par paniers.js -->
-            <div id="liste-paniers" class="grille"></div>
-            <p id="aucun-panier" class="aucun-resultat" hidden>Aucun panier ne correspond à votre recherche.</p>
-        </section>
-
-        
-
+        <!-- Les cartes (nom, prix, ancien prix, quantité, heure) sont créées par paniers.js -->
+        <div id="liste-paniers" class="grille"></div>
+        <p id="aucun-panier" class="aucun-resultat" hidden>
+          Aucun panier ne correspond à votre recherche.
+        </p>
+      </section>
     </main>
-
-   
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="../script.js/supabaseClient.js"></script>
     <script src="../script.js/local.js"></script>
     <script src="../script.js/data.js"></script>
     <script src="../script.js/paniers.js"></script>
-</body>
+  </body>
 </html>
