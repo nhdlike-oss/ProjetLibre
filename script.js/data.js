@@ -68,4 +68,19 @@ const Donnees = {
       .from("commerces")
       .select("*, paniers(*)");
   },
+
+    // Envoie la photo dans le bucket « photos », dans un dossier au nom du commerçant
+  async envoyerPhoto(idUtilisateur, fichier) {
+    const extension = (fichier.type.split("/")[1] || "jpg").replace(/[^a-z0-9]/gi, "");
+    const chemin = idUtilisateur + "/" + Date.now() + "." + extension;
+
+    const { error } = await client.storage
+      .from("photos")
+      .upload(chemin, fichier, { contentType: fichier.type });
+    if (error) return { data: null, error };
+
+    const { data } = client.storage.from("photos").getPublicUrl(chemin);
+    return { data: data.publicUrl, error: null };
+  },
 };
+
