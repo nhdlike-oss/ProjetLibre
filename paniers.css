@@ -87,6 +87,20 @@ a { color: var(--vert); }
     object-fit: cover;
     border-radius: 10px;
 }
+/* Zone affichée à la place de la photo quand il n'y en a pas :
+   même taille que les photos*/
+.photo-vide {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 10px;
+    background: var(--vert-pale);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gris);
+    font-size: 14px;
+}
+
 .carte-panier h3 { margin: 0; padding-right: 44px; font-size: 18px; }
 .carte-panier p { margin: 0; font-size: 14px; color: var(--gris); }
 .carte-panier a { align-self: flex-start; font-weight: bold; }
