@@ -14,7 +14,7 @@ const Donnees = {
       .gt("quantite", 0)
       .eq("date_ramassage", aujourdhui)
       .gte("heure_ramassage", heureActuelle)
-      .order("heure_ramassage");
+      .order("id", { ascending: false });   // le plus récent en premier
   },
   // Page Favoris : seulement les paniers dont l'id est dans la liste
   // enregistrée dans le navigateur (Local.lireFavoris()).
@@ -51,7 +51,7 @@ const Donnees = {
       .from("paniers")
       .select("id, nom, prix, ancien_prix, quantite, heure_ramassage, photo")
       .eq("commerce", idCommerce)
-      .order("id", { ascending: false });   // le plus récent en premier
+      .order("heure_ramassage");
   },
 
   async ajouterPanier(champs) {
