@@ -323,18 +323,42 @@ function afficherEspaceComplet() {
     titreEspace.textContent = commerce.nom;
     document.title = 'ZeroPerte – ' + commerce.nom;
 }
-
+// Transforme une adresse en coordonnées (latitude, longitude) avec Nominatim (OpenStreetMap).
+// Renvoie null si l'adresse est introuvable : le commerce est quand même créé.
+async function trouverCoordonnees(adresse, ville) {
+    const texte = adresse + ', ' + ville + ', Québec, Canada';
+    const url = 'https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=ca&q='
+              + encodeURIComponent(texte);
+    try {
+        const reponse = await fetch(url, { headers: { 'Accept-Language': 'fr' } });
+        if (!reponse.ok) return null;
+        const resultats = await reponse.json();
+        if (resultats.length === 0) return null;
+        return { latitude: Number(resultats[0].lat), longitude: Number(resultats[0].lon) };
+    } catch {
+        return null;
+    }
+}
 formCommerce.addEventListener('submit', async (evenement) => {
     evenement.preventDefault();
     boutonCommerce.disabled = true;
     afficher(messageCommerce, 'Création en cours…');
     try {
-        const lignes = lireResultat(await Donnees.creerCommerce(utilisateur.id, {
+        const champs = {
             nom: commerceNom.value.trim(),
             type: commerceType.value.trim(),
             ville: commerceVille.value.trim(),
             adresse: commerceAdresse.value.trim()
-        }));
+        };
+
+        // Position sur la carte, trouvée à partir de l'adresse
+        const position = await trouverCoordonnees(champs.adresse, champs.ville);
+        if (position) {
+            champs.latitude = position.latitude;
+            champs.longitude = position.longitude;
+        }
+
+        const lignes = lireResultat(await Donnees.creerCommerce(utilisateur.id, champs));
         commerce = lignes[0];
         afficherEspaceComplet();
         await chargerPaniers();
