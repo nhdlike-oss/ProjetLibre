@@ -22,6 +22,7 @@ if (typeof L !== "undefined") {
       maxZoom: 19,
     },
   ).addTo(map);
+
   // Un cercle autour de la zone de Chicoutimi
   L.circle([48.4284, -71.0686], {
     color: "#d84322",
