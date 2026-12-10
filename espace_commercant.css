@@ -27,12 +27,6 @@ body.page-commercant {
     padding: 1rem 16px 2rem;
 }
 
-#nomCommerce {
-    margin: 0 0 1rem;
-    font-weight: bold;
-    color: var(--gris);
-}
-
 /* Les deux formulaires : une colonne, étiquette au-dessus du champ */
 #formPanier,
 #formCommerce {
@@ -104,3 +98,28 @@ body.page-commercant {
 
 .message-erreur { color: var(--orange); }
 .message-succes { color: var(--vert); }
+
+/* Bouton photo : même allure qu'un champ, avec l'icône caméra */
+.etiquette { display: block; font-weight: bold; margin-top: 8px; }
+.bouton-photo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--champ);
+    border-radius: 10px;
+    background: white;
+    color: var(--gris);
+    font-weight: normal;
+    cursor: pointer;
+}
+.bouton-photo span[aria-hidden] { font-size: 22px; }
+.bouton-photo:hover { border-color: var(--vert); }
+#apercuPhoto {
+    width: 100%;
+    max-height: 220px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-top: 8px;
+}
