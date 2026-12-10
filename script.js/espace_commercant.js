@@ -9,7 +9,7 @@ const PAGE_CONNEXION = 'connexion_commercant.html';
 
 // ===== ÉLÉMENTS DE LA PAGE ===========================================
 const espace            = document.getElementById('espace');
-const nomCommerce       = document.getElementById('nomCommerce');
+const titreEspace       = document.getElementById('titreEspace');
 const sectionFormulaire = document.getElementById('sectionFormulaire');
 const sectionListe      = document.getElementById('sectionListe');
 const sectionCommerce   = document.getElementById('sectionCommerce');
@@ -30,6 +30,7 @@ const quantitePanier    = document.getElementById('quantitePanier');
 const heurePanier       = document.getElementById('heurePanier');
 const photoPanier       = document.getElementById('photoPanier');
 const apercuPhoto       = document.getElementById('apercuPhoto');
+const textePhoto        = document.getElementById('textePhoto');
 const boutonEnvoyer     = document.getElementById('boutonEnvoyer');
 const boutonAnnuler     = document.getElementById('boutonAnnuler');
 const messagePanier     = document.getElementById('messagePanier');
@@ -94,15 +95,30 @@ function montrerApercu(adresse) {
 }
 
 apercuPhoto.addEventListener('error', () => { apercuPhoto.hidden = true; });
-photoPanier.addEventListener('input', () => montrerApercu(photoPanier.value.trim()));
 
+// Photo prise ou choisie : on vérifie, puis on montre un aperçu avant l'envoi
+photoPanier.addEventListener('change', () => {
+    const fichier = photoPanier.files[0];
+    if (!fichier) return;
+    if (!fichier.type.startsWith('image/')) {
+        afficher(messagePanier, 'Le fichier doit être une image.', true);
+        photoPanier.value = '';
+        return;
+    }
+    if (fichier.size > 5 * 1024 * 1024) {
+        afficher(messagePanier, 'La photo est trop lourde (5 Mo maximum).', true);
+        photoPanier.value = '';
+        return;
+    }
+    montrerApercu(URL.createObjectURL(fichier));
+    textePhoto.textContent = 'Changer la photo';
+});
 // ===== FORMULAIRE ====================================================
 function lireChampsFormulaire() {
     const nom      = nomPanier.value.trim();
     const prix     = Number.parseFloat(prixPanier.value);
     const quantite = Number.parseInt(quantitePanier.value, 10);
     const heure    = heurePanier.value;
-    const photo    = photoPanier.value.trim();
     const ancienTexte = ancienPrixPanier.value.trim();
 
     if (!nom) throw new Error('Le nom est obligatoire.');
@@ -139,7 +155,8 @@ function commencerModification(panier) {
     ancienPrixPanier.value = panier.ancien_prix ?? '';
     quantitePanier.value = panier.quantite;
     heurePanier.value = formaterHeure(panier.heure_ramassage);
-    photoPanier.value = panier.photo ?? '';
+    photoPanier.value = '';   // un champ fichier ne peut pas être pré-rempli
+    textePhoto.textContent = panier.photo ? 'Changer la photo' : 'Prendre une photo';
     montrerApercu(panier.photo);
 
     titreFormulaire.textContent = 'Modifier le panier';
@@ -295,7 +312,9 @@ function afficherEspaceComplet() {
     sectionCommerce.hidden = true;
     sectionFormulaire.hidden = false;
     sectionListe.hidden = false;
-    nomCommerce.textContent = commerce.nom;
+    // Le titre de la page devient le nom du commerce du compte connecté
+    titreEspace.textContent = commerce.nom;
+    document.title = 'ZeroPerte – ' + commerce.nom;
 }
 
 formCommerce.addEventListener('submit', async (evenement) => {
