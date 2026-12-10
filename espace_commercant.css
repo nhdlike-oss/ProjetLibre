@@ -101,7 +101,7 @@ body.page-commercant {
 
 /* Bouton photo : même allure qu'un champ, avec l'icône caméra */
 .etiquette { display: block; font-weight: bold; margin-top: 8px; }
-.bouton-photo {
+#espace .bouton-photo {
     display: flex;
     align-items: center;
     gap: 10px;
@@ -115,7 +115,7 @@ body.page-commercant {
     cursor: pointer;
 }
 .bouton-photo span[aria-hidden] { font-size: 22px; }
-.bouton-photo:hover { border-color: var(--vert); }
+#espace .bouton-photo:hover { border-color: var(--vert); }
 #apercuPhoto {
     width: 100%;
     max-height: 220px;
@@ -123,3 +123,4 @@ body.page-commercant {
     border-radius: 10px;
     margin-top: 8px;
 }
+.icone-photo { width: 24px; height: 24px; flex-shrink: 0; }
