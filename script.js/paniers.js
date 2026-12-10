@@ -5,10 +5,11 @@ let tousLesPaniers = [];
 let typeChoisi = "";
 
 const champRecherche = document.getElementById("recherche");
-const boutonsFiltre  = document.querySelectorAll("#filtres button");
-const liste          = document.getElementById("liste-paniers");
-const messageVide    = document.getElementById("aucun-panier");
-
+const boutonsFiltre = document.querySelectorAll("#filtres button");
+const liste = document.getElementById("liste-paniers");
+const messageVide = document.getElementById("aucun-panier");
+const params = new URLSearchParams(window.location.search);
+champRecherche.value = params.get("recherche") || "";
 // Récupère les paniers une seule fois au chargement de la page.
 // En cas d'erreur (réseau, règle RLS…), on l'affiche dans la console
 // et on prévient le visiteur au lieu de laisser une page vide.
@@ -16,7 +17,8 @@ async function chargerPaniers() {
   const { data, error } = await Donnees.lirePaniers();
   if (error) {
     console.error(error);
-    messageVide.textContent = "Impossible de charger les paniers pour le moment.";
+    messageVide.textContent =
+      "Impossible de charger les paniers pour le moment.";
     messageVide.hidden = false;
     return;
   }
@@ -32,18 +34,21 @@ function paniersFiltres() {
   const texte = champRecherche.value.trim().toLowerCase();
 
   return tousLesPaniers.filter((p) => {
-    const bonType  = typeChoisi === "" || p.commerces.type === typeChoisi;
-    const bonTexte = p.nom.toLowerCase().includes(texte)
-                  || p.commerces.nom.toLowerCase().includes(texte);
+    const bonType = typeChoisi === "" || p.commerces.type === typeChoisi;
+    const bonTexte =
+      p.nom.toLowerCase().includes(texte) ||
+      p.commerces.nom.toLowerCase().includes(texte);
     return bonType && bonTexte;
   });
 }
 
-
 // -- Affichage --
 // Formate un montant en dollars canadiens, à la québécoise (ex. : « 5,00 $ »).
 function formaterPrix(montant) {
-  return Number(montant).toLocaleString("fr-CA", { style: "currency", currency: "CAD" });
+  return Number(montant).toLocaleString("fr-CA", {
+    style: "currency",
+    currency: "CAD",
+  });
 }
 
 // Cœur plein (♥) ou vide (♡) selon si le panier est dans les favoris.
@@ -51,7 +56,10 @@ function mettreAJourCoeur(bouton, id) {
   const favori = Local.estFavori(id);
   bouton.textContent = favori ? "♥" : "♡";
   bouton.classList.toggle("actif", favori);
-  bouton.setAttribute("aria-label", favori ? "Retirer des favoris" : "Ajouter aux favoris");
+  bouton.setAttribute(
+    "aria-label",
+    favori ? "Retirer des favoris" : "Ajouter aux favoris",
+  );
 }
 
 // On construit la carte avec createElement + textContent (et pas innerHTML) :
@@ -60,8 +68,7 @@ function creerCarte(p) {
   const carte = document.createElement("article");
   carte.className = "carte-panier";
 
-
-    // Bouton cœur : ajoute ou retire le panier des favoris au clic.
+  // Bouton cœur : ajoute ou retire le panier des favoris au clic.
   const coeur = document.createElement("button");
   coeur.type = "button";
   coeur.className = "coeur";
@@ -71,7 +78,7 @@ function creerCarte(p) {
     mettreAJourCoeur(coeur, p.id);
   });
   carte.append(coeur);
-  
+
   if (p.photo) {
     const img = document.createElement("img");
     img.src = p.photo;

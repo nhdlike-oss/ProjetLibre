@@ -1,103 +1,125 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport"
-        content="width=device-width, initial-scale=1.0">
-        <title>ZeroPerte-Nouveau</title>
-        <link rel="stylesheet" href="accuiel.css">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    </head>
-<body>
-    
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ZeroPerte-Nouveau</title>
+    <link rel="stylesheet" href="accuiel.css" />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+  </head>
+  <body>
     <header class="entete">
-        <a class="logo" href="index.html">
-    <img src="images/zp.png ">
-</a>
+      <a class="logo" href="index.html">
+        <img src="images/zp.png " />
+      </a>
 
-        <div class="barre-recherche" role="search">
-    <label for="recherche" class="cache">Rechercher un commerce</label>
-    <input id="recherche" type="search" placeholder="Rechercher">
-</div>
-    <nav>
+      <div class="barre-recherche" role="search">
+        <label for="recherche" class="cache">Rechercher un commerce</label>
+        <input id="recherche" type="search" placeholder="Rechercher" />
+      </div>
+      <nav>
         <a href="html/paniers.html">Paniers</a>
         <a href="#section-carte">Carte</a>
         <a href="#fonctionnement">Aide</a>
         <a href="html/favoris.html">Favoris</a>
-     
-    </nav>
-</header>
-<main>
-   <section class="banniere">
-    <div class="banniere-mot" aria-hidden="true">ZeroPerte</div>
+      </nav>
+    </header>
+    <main>
+      <section class="banniere">
+        <div class="banniere-mot" aria-hidden="true">ZeroPerte</div>
 
-    <div class="banniere-texte">
-        <h1>Sauvez de la bonne nourriture, payez moins</h1>
-        <p>Les invendus de fin de journée des commerces de la région à prix réduit.</p>
-        <p class="badge">Ramassage le jour même</p>
-       <a class="bouton-principal" href="html/paniers.html">Voir les paniers</a>
-    </div>
+        <div class="banniere-texte">
+          <h1>Sauvez de la bonne nourriture, payez moins</h1>
+          <p>
+            Les invendus de fin de journée des commerces de la région à prix
+            réduit.
+          </p>
+          <p class="badge">Ramassage le jour même</p>
+          <a class="bouton-principal" href="html/paniers.html"
+            >Voir les paniers</a
+          >
+        </div>
 
-<img class="banniere-vedette" src="images/fille.jpg" alt="Une femme souriante portant un sac de provisions">
-</section>
-<section id="categories">
-    <h2>Catégories populaires</h2>
-    <div class="categories">
-        <button type="button" class="categorie" data-type="Boulangerie">Boulangerie</button>
-        <button type="button" class="categorie" data-type="Restaurant">Restaurant</button>
-        <button type="button" class="categorie" data-type="Épicerie">Épicerie</button>
-    </div>
-</section>
-      
+        <img
+          class="banniere-vedette"
+          src="images/fille.jpg"
+          alt="Une femme souriante portant un sac de provisions"
+        />
+      </section>
+      <section id="categories">
+        <h2>Catégories populaires</h2>
+        <div class="categories">
+          <button type="button" class="categorie" data-type="Boulangerie">
+            Boulangerie
+          </button>
+          <button type="button" class="categorie" data-type="Restaurant">
+            Restaurant
+          </button>
+          <button type="button" class="categorie" data-type="Épicerie">
+            Épicerie
+          </button>
+        </div>
+      </section>
 
-      
-             <section id="fonctionnement">
-            <h2>Comment ça marche</h2>
-            <ol class="etapes">
-                <li><strong>Les commerces publient</strong> leurs invendus de fin de journée en panier surprise.</li>
-                <li><strong>Vous choisissez</strong> un panier sur la liste ou sur la carte.</li>
-                <li><strong>Vous le récupérez</strong> au commerce à l'heure de ramassage indiquée.</li>
-            </ol>
-        </section>
+      <section id="fonctionnement">
+        <h2>Comment ça marche</h2>
+        <ol class="etapes">
+          <li>
+            <strong>Les commerces publient</strong> leurs invendus de fin de
+            journée en panier surprise.
+          </li>
+          <li>
+            <strong>Vous choisissez</strong> un panier sur la liste ou sur la
+            carte.
+          </li>
+          <li>
+            <strong>Vous le récupérez</strong> au commerce à l'heure de
+            ramassage indiquée.
+          </li>
+        </ol>
+      </section>
 
-        <section id="section-carte">
-            <h2>liste des commerces pres de chez vous! </h2>
-            <div id="map"></div>
-         <ul id="liste-commerces"></ul>
-</section>
+      <section id="section-carte">
+        <h2>liste des commerces pres de chez vous!</h2>
+        <div id="map"></div>
+        <ul id="liste-commerces"></ul>
+      </section>
 
-        <section class="commerce">
-            <h2>Vous êtes un commerce ?</h2>
-            <p>Connectez-vous ou créez un compte pour publier vos paniers et réduire vos pertes.</p>
-            <a class="bouton-principal" href="html/connexion_commercant.html">Espace commerçant</a>
-        </section>
-         
-
+      <section class="commerce">
+        <h2>Vous êtes un commerce ?</h2>
+        <p>
+          Connectez-vous ou créez un compte pour publier vos paniers et réduire
+          vos pertes.
+        </p>
+        <a class="bouton-principal" href="html/connexion_commercant.html"
+          >Espace commerçant</a
+        >
+      </section>
     </main>
 
     <footer class="pied">
-        <nav>
-            <a href="#">Services</a>
-            <a href="#">Confidentialité</a>
-            <a href="#">Conditions d'utilisation</a>
-            <a href="#">Aide</a>
-        </nav>
-        <p>© 2026 ZeroPerte. Tous droits réservés.</p>
-        <p class="lieu">Saguenay–Lac-Saint-Jean</p>
+      <nav>
+        <a href="#">Services</a>
+        <a href="#">Confidentialité</a>
+        <a href="#">Conditions d'utilisation</a>
+        <a href="#">Aide</a>
+      </nav>
+      <p>© 2026 ZeroPerte. Tous droits réservés.</p>
+      <p class="lieu">Saguenay–Lac-Saint-Jean</p>
     </footer>
-     <! chemin leaflet>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
- 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-  <script src="script.js/supabaseClient.js"></script>
+    <! chemin leaflet>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
-  
-  <script src="script.js/data.js"></script>
- <! la carte>
-<script src="script.js/carte.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+    <script src="script.js/supabaseClient.js"></script>
 
-
-</body>
+    <script src="script.js/data.js"></script>
+    <! la carte>
+    <script src="script.js/carte.js"></script>
+  </body>
 </html>
