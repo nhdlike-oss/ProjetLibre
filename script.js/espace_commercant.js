@@ -83,7 +83,7 @@ client.auth.onAuthStateChange((evenement) => {
     }
 });
 
-// ===== PHOTO (adresse de l'image, facultative) =======================
+// ===== PHOTO (prise avec la caméra ou choisie) ==========
 function montrerApercu(adresse) {
     if (adresse) {
         apercuPhoto.src = adresse;
@@ -134,7 +134,7 @@ function lireChampsFormulaire() {
         }
     }
 
-    return { nom, prix, ancien_prix, quantite, heure_ramassage: heure, photo: photo || null };
+        return { nom, prix, ancien_prix, quantite, heure_ramassage: heure };
 }
 
 function reinitialiserFormulaire() {
@@ -145,6 +145,7 @@ function reinitialiserFormulaire() {
     boutonEnvoyer.textContent = 'Ajouter le panier';
     boutonAnnuler.hidden = true;
     montrerApercu('');
+    textePhoto.textContent = 'Prendre une photo de votre panier';
 }
 
 function commencerModification(panier) {
@@ -179,6 +180,12 @@ formPanier.addEventListener('submit', async (evenement) => {
     try {
         const champs = lireChampsFormulaire();
 
+        
+        // Une nouvelle photo a été prise : on l'envoie d'abord, puis on garde son URL
+        const fichier = photoPanier.files[0];
+        if (fichier) {
+            champs.photo = lireResultat(await Donnees.envoyerPhoto(utilisateur.id, fichier));
+        }
         if (panierEnEdition) {
             lireResultat(await Donnees.modifierPanier(panierEnEdition.id, champs),
                 'Modification refusée : ce panier ne vous appartient pas.');
