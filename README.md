@@ -34,3 +34,6 @@ Evodie Gaspard
 * Carte Leaflet avec un marqueur par commerce
 * Recherche ou filtre des articles
 * Page de profil du commerce
+
+
+
