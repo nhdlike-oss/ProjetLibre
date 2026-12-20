@@ -49,6 +49,7 @@ Commerçants : boulangeries, cafés, restaurants et dépanneurs qui veulent éco
 * Lien entre les paniers et la carte (depuis un panier, ouvrir son commerce sur la carte)
 * Favoris (enregistrés dans le navigateur)
 * Page de profil du commerce
+* Bouton "Y aller" qui ouvre l'itinéraire vers le commerce dans Google Maps 
 
 
 ##  Structure du projet
