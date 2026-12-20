@@ -44,6 +44,16 @@ function creerPopup(commerce) {
   const adresse = document.createElement("p");
   adresse.textContent = commerce.adresse + ", " + commerce.ville;
   popup.appendChild(adresse);
+  const itineraire = document.createElement("a");
+  itineraire.href =
+    "https://www.google.com/maps/dir/?api=1&destination=" +
+    commerce.latitude +
+    "," +
+    commerce.longitude;
+  itineraire.target = "_blank";
+  itineraire.rel = "noopener";
+  itineraire.textContent = "Y aller";
+  popup.appendChild(itineraire);
 
   if (commerce.paniers.length === 0) {
     const vide = document.createElement("p");
