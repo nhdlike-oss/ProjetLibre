@@ -88,4 +88,4 @@ ProjetLibre/
 
 ## Code QR
 
-Un code QR du site est disponible dans images/qr-zeroperdu.png. Il a été généré avec le script outils/generer_qr.py (bibliothèque Python qrcode).
+Un code QR du site est disponible dans images/qr-zeroperte.png. Il a été généré avec le script outils/generer_qr.py (bibliothèque Python qrcode).
